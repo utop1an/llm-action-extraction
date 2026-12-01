@@ -32,10 +32,8 @@
             "- Do not include agents such as \"you\" as arguments.",
             "- Arguments are core affected entities only. Do not include time, duration, purpose, manner, or instrument phrases unless the phrase denotes an entity whose state is directly changed.",
             "- Resolve pronouns such as it, them, this, these, those, and everything to the nearest unambiguous entity or entity set in the preceding context.",
-            "- Keep a complete noun phrase as one argument when it denotes one object.",
             "- Keep coordinated entities as separate arguments when they are separate objects.",
-            "- Use concise surface forms from the text for arguments.",
-            "- When an action has no explicit object, infer its argument from the immediately preceding local context only if the action clearly applies to the current affected entity or working set. Otherwise, use an empty list."
+            "- Use concise surface forms from the text for arguments."
           ]
         },
         {
