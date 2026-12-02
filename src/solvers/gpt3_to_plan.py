@@ -9,29 +9,37 @@ class GPT3ToPlan(Solver):
 
     prompt_name = "gpt3_to_plan"
 
-    def __init__(self, datasets, model_name = 'gpt-4o-mini', example_selection='op_ex', selection_seed=None):
+    def __init__(self, datasets, model_name = 'gpt-4o-mini', example_selection='op_ex', selection_seed=None, demo_datasets=None):
         if example_selection not in {'op_ex', 'random'}:
             raise ValueError(f'Unknown example selection: {example_selection}')
         if example_selection == 'random' and selection_seed is None:
             raise ValueError('Random example selection requires an explicit selection_seed')
         self.model_name = model_name
         self.datasets = datasets
+        self.demo_datasets = dict(demo_datasets or {})
         self.example_selection = example_selection
         self.selection_seed = selection_seed
+        example_pools = {
+            ds_name: self.demo_datasets.get(ds_name, dataset)
+            for ds_name, dataset in datasets.items()
+        }
         if example_selection == 'random':
             self.ranked_example_indices = {}
-            for ds_name, dataset in datasets.items():
+            for ds_name, dataset in example_pools.items():
                 indices = list(range(len(dataset)))
                 # A separate deterministic permutation per domain, independent of
                 # model, dataset iteration order, and annotations.
                 random.Random(f'{selection_seed}:{ds_name}').shuffle(indices)
                 self.ranked_example_indices[ds_name] = indices
         else:
-            self.ranked_example_indices = self.rank_examples(datasets)
-        self.examples = self.generate_examples(datasets)
+            self.ranked_example_indices = self.rank_examples(example_pools)
+        self.examples = self.generate_examples(example_pools)
 
     def selected_example_indices(self, ds_name, doc_id=None):
-        return [i for i in self.ranked_example_indices.get(ds_name, []) if i != doc_id][:2]
+        indices = self.ranked_example_indices.get(ds_name, [])
+        if ds_name in self.demo_datasets:
+            return list(indices[:2])
+        return [i for i in indices if i != doc_id][:2]
 
     def rank_examples(self, datasets):
         ranked = {}
@@ -48,21 +56,28 @@ class GPT3ToPlan(Solver):
         return ranked
 
     def format_example(self, item):
-        paragraph = []
-        sents = item['sents']
-        for sent in sents:
-            sentence = " ".join(sent)
-            paragraph.append(sentence)
-        paragraph_text = '.\n'.join(paragraph) + '.'
+        if item.get('text'):
+            paragraph_text = item['text'].strip()
+        else:
+            paragraph = []
+            sents = item['sents']
+            for sent in sents:
+                sentence = " ".join(sent)
+                paragraph.append(sentence)
+            paragraph_text = '.\n'.join(paragraph) + '.'
         example_text = f"TEXT:\n{paragraph_text}\n"
         acts = item['acts']
         words = item['words']
         _acts = []
         for act in acts:
             act_idx = act['act_idx']
-            act_name = words[act_idx]
-            obj_idxs = act['obj_idxs'][0]
-            obj_names = [words[ind] for ind in obj_idxs]
+            if 'argument_texts' in act:
+                act_name = act.get('text') or words[act_idx]
+                obj_names = [arg.replace(',', '') for arg in act['argument_texts']]
+            else:
+                act_name = words[act_idx]
+                obj_idxs = act['obj_idxs'][0]
+                obj_names = [words[ind] for ind in obj_idxs]
             act_text = f"{act_name}({','.join(obj_names)})"
             _acts.append(act_text)
         acts_text = ';'.join(_acts)
@@ -84,7 +99,7 @@ class GPT3ToPlan(Solver):
     def build_prompt(self, paragraph, ds_name="", doc_id=None):
         if ds_name not in self.datasets:
             raise ValueError(f'No examples found for dataset: {ds_name}')
-        if doc_id is None:
+        if doc_id is None or ds_name in self.demo_datasets:
             example = self.examples.get(ds_name, "")
         else:
             example = self.generate_examples(

@@ -22,9 +22,12 @@ from spacy.strings import hash_string
 
 nlp = spacy.load("en_core_web_sm")
 
-DATASETS = ("cooking", "wikihow", "win2k")
+DATASETS = ("cooking", "wikihow", "win2k", "ricoreca", "risec")
 SOLVERS = (
+    "gpt3_to_plan_random_coref",
+    "gpt3_to_plan_random",
     "gpt3_to_plan_reparsed",
+    "gpt3_to_plan_coref",
     "gpt3_to_plan",
     "nl2p_1_ablation_coref",
     "nl2p_1_ablation",
