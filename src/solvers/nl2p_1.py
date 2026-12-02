@@ -9,13 +9,15 @@ class NL2P_1(Solver):
     prompt_name = "nl2p_1"
     log_prefix = "nl2p_1"
 
-    def __init__(self, model_name):
+    def __init__(self, model_name, *, prompt_name=None):
         self.model_name = model_name
+        if prompt_name is not None:
+            self.prompt_name = prompt_name
+            self.log_prefix = prompt_name
 
     def log(self, step, result):
-        log_dir = './logs'
-        if not os.path.exists(log_dir):
-            os.makedirs(log_dir)
+        log_dir = os.environ.get('EXPERIMENT_LOGS_DIR', './logs')
+        os.makedirs(log_dir, exist_ok=True)
         log_file_name = os.path.join(log_dir, '%s_%s.jsonl' % (self.log_prefix, step))
         with open(log_file_name, 'a', encoding='utf-8') as f:
             f.write(json.dumps(result) + '\n')

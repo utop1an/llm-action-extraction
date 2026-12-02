@@ -8,7 +8,7 @@ from tqdm import tqdm
 DEBUG = False
 
 DATA_DIR = os.path.join(".", "data", "easdrl")
-RESULTS_DIR = os.path.join(".", "results")
+RESULTS_DIR = os.environ.get("EXPERIMENT_RESULTS_DIR", "./results")
 
 DATASETS = {
     "cooking": "cooking_labeled_text_data",
@@ -24,6 +24,9 @@ SOLVER_ALIASES = {
     "gpt3_to_plan": "gpt3_to_plan",
     "nl2p": "nl2p_1",
     "nl2p_1": "nl2p_1",
+    "nl2p_minimal": "nl2p_minimal",
+    "nl2p_ablation_definitions": "nl2p_ablation_definitions",
+    "nl2p_ablation_rules": "nl2p_ablation_rules",
     "nl2p_ablation": "nl2p_1_ablation",
     "nl2p_1_ablation": "nl2p_1_ablation",
     "nl2p_coref": "nl2p_1_coref",
@@ -322,11 +325,11 @@ def main(args):
                 print('Please specify a model name for llm based solver!')
                 sys.exit(1)
             solver = GPT3ToPlan(datasets=target_ds, model_name=model_name)
-        case 'nl2p_1':
+        case 'nl2p_1' | 'nl2p_minimal' | 'nl2p_ablation_definitions' | 'nl2p_ablation_rules':
             if not model_name:
                 print('Please specify a model name for llm based solver!')
                 sys.exit(1)
-            solver = NL2P_1(model_name=model_name)
+            solver = NL2P_1(model_name=model_name, prompt_name=solver_name)
         case 'nl2p_1_ablation':
             if not model_name:
                 print('Please specify a model name for llm based solver!')
@@ -388,7 +391,7 @@ def main(args):
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
-    parser.add_argument('-s', type=str, default='nl2p_1', help='solvers: gpt3_to_plan, nl2p_1, nl2p_1_ablation, nl2p_1_coref, nl2p_2, nl2p_3, verb_args; aliases: gpt3toplan, nl2p, nl2p_ablation, nl2p_coref')
+    parser.add_argument('-s', type=str, default='nl2p_1', help=f'solvers and aliases: {", ".join(SOLVER_ALIASES)}')
     parser.add_argument('-m', type=str, help='optional, for llm based solve only, model name: gpt-5-mini, gpt-4.1-mini...')
     parser.add_argument('-d', type=str, help='dataset: cooking,wikihow,win2k')
     parser.add_argument('-l', type=int, help='limit the number of instances to run')

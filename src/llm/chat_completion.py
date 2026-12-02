@@ -34,15 +34,14 @@ def get_llm_client(model_config: Dict[str, Any]) -> BaseLLMClient:
     _CLIENT_CACHE[cache_key] = client
     return client
 
-log_dir = './logs/llm_responses'
+log_dir = os.path.join(os.environ.get('EXPERIMENT_LOGS_DIR', './logs'), 'llm_responses')
 
 def _append_log(model_name, provider, prompt, response, temperature):
     import os
     import json
     from datetime import datetime
 
-    if not os.path.exists(log_dir):
-        os.makedirs(log_dir)
+    os.makedirs(log_dir, exist_ok=True)
     
     log_file = os.path.join(log_dir, f"{model_name}_{provider}.jsonl")
     log_entry = {
