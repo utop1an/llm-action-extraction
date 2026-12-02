@@ -1,12 +1,13 @@
 #! /bin/bash
 #SBATCH --job-name=act-gemma3-12b
-#SBATCH --mail-type=END
-#SBATCH --mail-user=u6797221@anu.edu.au
-#SBATCH --cpus-per-task=4
-#SBATCH --gres=gpu:a100:1
-#SBATCH --mem=64G
-#SBATCH --time=24:00:00
+#SBATCH --array=1-5
 #SBATCH --partition=gpu
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=32G
+#SBATCH --time=24:00:00
+#SBATCH --mail-type=END
+#SBATCH --mail-user=u7244650@anu.edu.au
 #SBATCH --output=%x_%j.log
 
 set -euo pipefail
@@ -19,7 +20,7 @@ MODEL_DIR=$HOME/ollama_models
 SIF=$HOME/ollama.sif
 OLLAMA_MODEL="gemma3:12b"
 MODEL_KEY="gemma3-12b"
-SOLVERS="${SOLVERS:-gpt3_to_plan nl2p_1 nl2p_1_ablation nl2p_1_coref}"
+SOLVERS="${SOLVERS:-nl2p_1 nl2p_minimal nl2p_ablation_definitions nl2p_ablation_rules}"
 DATASET="${DATASET:-}"
 LIMIT="${LIMIT:-}"
 COREF="${COREF:-none}"
@@ -31,6 +32,17 @@ OLLAMA_PORT="${OLLAMA_PORT:-$((20000 + JOB_ID_FOR_PORT % 20000))}"
 export OLLAMA_HOST="${OLLAMA_HOST:-127.0.0.1:${OLLAMA_PORT}}"
 export SINGULARITYENV_OLLAMA_HOST="$OLLAMA_HOST"
 export APPTAINERENV_OLLAMA_HOST="$OLLAMA_HOST"
+
+# A staged checkout already isolates its relative results and logs.
+if [[ -n "${SLURM_ARRAY_TASK_ID:-}" && "$BASE" != "${REPEAT_DIR:-}" ]]; then
+    CAMPAIGN_ID="${GEMMA_CAMPAIGN_ID:-${SLURM_ARRAY_JOB_ID:?}}"
+    REPEAT_ROOT="/work/results/gemma3-12b-repeats/$CAMPAIGN_ID/r$SLURM_ARRAY_TASK_ID"
+    export SINGULARITYENV_EXPERIMENT_RESULTS_DIR="$REPEAT_ROOT/results"
+    export APPTAINERENV_EXPERIMENT_RESULTS_DIR="$SINGULARITYENV_EXPERIMENT_RESULTS_DIR"
+    export SINGULARITYENV_EXPERIMENT_LOGS_DIR="$REPEAT_ROOT/logs"
+    export APPTAINERENV_EXPERIMENT_LOGS_DIR="$SINGULARITYENV_EXPERIMENT_LOGS_DIR"
+    echo "Repeat results: $SINGULARITYENV_EXPERIMENT_RESULTS_DIR"
+fi
 
 mkdir -p "$MODEL_DIR"
 
@@ -46,15 +58,19 @@ trap "kill $OLLAMA_PID 2>/dev/null || true" EXIT
 
 # 2. Wait for Ollama
 echo "Waiting for Ollama..."
-until curl -s "http://${OLLAMA_HOST}/api/tags" >/dev/null; do
+OLLAMA_STARTUP_DEADLINE=$((SECONDS + 120))
+until curl -fs --max-time 2 "http://${OLLAMA_HOST}/api/tags" >/dev/null; do
+    if ! kill -0 "$OLLAMA_PID" 2>/dev/null || (( SECONDS >= OLLAMA_STARTUP_DEADLINE )); then
+        echo "Ollama did not become ready on $OLLAMA_HOST" >&2
+        exit 1
+    fi
     sleep 2
 done
 
 # 3. Pull model (cached after first run)
-singularity exec \
-  -B "$MODEL_DIR:/ollama" \
-  "$SIF" \
-  ollama pull "$OLLAMA_MODEL"
+if ! singularity exec -B "$MODEL_DIR:/ollama" "$SIF" ollama show "$OLLAMA_MODEL" >/dev/null 2>&1; then
+    singularity exec -B "$MODEL_DIR:/ollama" "$SIF" ollama pull "$OLLAMA_MODEL"
+fi
 
 # 4. Run experiments
 for SOLVER in $SOLVERS; do
@@ -91,7 +107,7 @@ for SOLVER in $SOLVERS; do
         -B "$MODEL_DIR:/ollama" \
         -B "$BASE:/work" \
         "$SIF" \
-        bash -lc "cd /work && python3 -u experiment.py ${ARGS[*]}"
+        bash -lc 'cd /work && exec python3 -u experiment.py "$@"' bash "${ARGS[@]}"
 
     sacct -j "$SLURM_JOB_ID" \
       --format=JobID,JobName,MaxRSS,MaxVMSize,State,Elapsed \

@@ -1,23 +1,36 @@
-Bootstrap: localimage
-From: ubuntu2204.sif
+Bootstrap: docker
+From: python:3.12-slim-bookworm
 
 %files
-    requirements.txt
+    requirements.txt /requirements.txt
 
 %post
-    apt-get update -y
+    set -eu
+    apt-get update
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
         ca-certificates \
         curl \
-        python3 \
-        python3-pip
-
-    curl -fsSL https://ollama.com/install.sh | sh
-
+        zstd
     rm -rf /var/lib/apt/lists/*
 
-    pip install -r requirements.txt
+    ollama_version=0.40.18
+    ollama_arch=$(dpkg --print-architecture)
+    curl --fail --silent --show-error --location --retry 3 \
+        --output /tmp/ollama-linux.tar.zst \
+        "https://github.com/ollama/ollama/releases/download/v${ollama_version}/ollama-linux-${ollama_arch}.tar.zst"
+    tar --zstd -xf /tmp/ollama-linux.tar.zst -C /usr
+    rm /tmp/ollama-linux.tar.zst
+
+    python3 -m pip install --no-cache-dir -r /requirements.txt tqdm
+    rm /requirements.txt
+    mkdir -p /ollama /work
 
 %environment
     export OLLAMA_MODELS=/ollama
-    export PATH=/usr/local/bin:$PATH
+    export PATH="/usr/local/bin:$PATH"
+
+%test
+    set -eu
+    ollama --help >/dev/null
+    python3 -m pip check
+    python3 -c 'from ollama import Client, AsyncClient; import numpy, pandas, tqdm; from dotenv import load_dotenv'
