@@ -37,7 +37,7 @@ export APPTAINERENV_OLLAMA_HOST="$OLLAMA_HOST"
 # A staged checkout already isolates its relative results and logs.
 if [[ -n "${SLURM_ARRAY_TASK_ID:-}" && "$BASE" != "${REPEAT_DIR:-}" ]]; then
     CAMPAIGN_ID="${GEMMA_CAMPAIGN_ID:-${SLURM_ARRAY_JOB_ID:?}}"
-    REPEAT_ROOT="/work/results/gemma3-12b-gpt2p-repeats/$CAMPAIGN_ID/r$SLURM_ARRAY_TASK_ID"
+    REPEAT_ROOT="/work/results/${MODEL_KEY}-gpt2p-repeats/$CAMPAIGN_ID/r$SLURM_ARRAY_TASK_ID"
     export SINGULARITYENV_EXPERIMENT_RESULTS_DIR="$REPEAT_ROOT/results"
     export APPTAINERENV_EXPERIMENT_RESULTS_DIR="$SINGULARITYENV_EXPERIMENT_RESULTS_DIR"
     export SINGULARITYENV_EXPERIMENT_LOGS_DIR="$REPEAT_ROOT/logs"
