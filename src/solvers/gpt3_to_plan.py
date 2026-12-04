@@ -103,7 +103,7 @@ class GPT3ToPlan(Solver):
             example = self.examples.get(ds_name, "")
         else:
             example = self.generate_examples(
-                self.datasets,
+                {ds_name: self.datasets[ds_name]},
                 exclude_doc_ids={ds_name: doc_id},
             ).get(ds_name, "")
         return generate_prompt(self.prompt_name, {'nl': paragraph, 'egs': example})
