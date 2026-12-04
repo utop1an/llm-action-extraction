@@ -22,7 +22,18 @@ DATASETS = {
 }
 PROCEDURAL_DATASETS = {
     "ricoreca": os.path.join(".", "data", "procedural", "ricoreca", "converted", "test.jsonl"),
+    "ricoreca_dev": os.path.join(".", "data", "procedural", "ricoreca", "converted", "dev.jsonl"),
+    "ricoreca_train": os.path.join(".", "data", "procedural", "ricoreca", "converted", "train.jsonl"),
     "risec": os.path.join(".", "data", "procedural", "risec", "converted", "test.jsonl"),
+    "risec_dev": os.path.join(".", "data", "procedural", "risec", "converted", "dev.jsonl"),
+    "risec_train": os.path.join(".", "data", "procedural", "risec", "converted", "train.jsonl"),
+}
+PROCEDURAL_DATASET_GROUPS = {
+    "risec_test": ("risec",),
+    "risec_dev_train": ("risec_dev", "risec_train"),
+    "risec_all": ("risec", "risec_dev", "risec_train"),
+    "ricoreca_test": ("ricoreca",),
+    "ricoreca_all": ("ricoreca", "ricoreca_dev", "ricoreca_train"),
 }
 COREF_DIRS = {
     "llm": os.path.join(".", "data", "coref_llm"),
@@ -338,6 +349,22 @@ def write_summary(
     print('Summary written to %s' % outpath)
 
 
+def _expand_dataset_specs(dataset_arg):
+    """Expand a CLI `-d` spec into an ordered, deduplicated list of dataset tokens."""
+    if os.path.isfile(dataset_arg):
+        return [dataset_arg]
+    raw_items = [part.strip() for part in dataset_arg.split(",") if part.strip()]
+    expanded = []
+    seen = set()
+    for item in raw_items:
+        targets = PROCEDURAL_DATASET_GROUPS.get(item, (item,))
+        for target in targets:
+            if target not in seen:
+                seen.add(target)
+                expanded.append(target)
+    return expanded
+
+
 def load_target_datasets(args):
     """Resolve CLI dataset selection into `(target_ds, source_files, demo_paths)`."""
     input_file = getattr(args, "input_file", None)
@@ -359,33 +386,41 @@ def load_target_datasets(args):
         return target_ds, source_files, demo_paths
 
     if dataset_arg:
-        if dataset_arg in DATASETS:
-            target_ds[dataset_arg] = read_from_labeled_dataset(DATASETS[dataset_arg], limit=limit)
-            source_files[dataset_arg] = dataset_path(DATASETS[dataset_arg])
-            if demo_file:
-                demo_paths[dataset_arg] = str(resolve_demo_jsonl_path(source_files[dataset_arg], demo_file=demo_file))
-            return target_ds, source_files, demo_paths
+        specs = _expand_dataset_specs(dataset_arg)
+        if not specs:
+            print('Dataset %s not found!' % dataset_arg)
+            sys.exit(1)
 
-        if dataset_arg in PROCEDURAL_DATASETS:
-            jsonl_path = PROCEDURAL_DATASETS[dataset_arg]
-            target_ds[dataset_arg] = read_from_procedural_jsonl(jsonl_path, limit=limit)
-            source_files[dataset_arg] = jsonl_path
-            demo_path = resolve_demo_jsonl_path(jsonl_path, demo_file=demo_file)
-            if demo_path is not None:
-                demo_paths[dataset_arg] = str(demo_path)
-            return target_ds, source_files, demo_paths
+        for spec in specs:
+            if spec in DATASETS:
+                target_ds[spec] = read_from_labeled_dataset(DATASETS[spec], limit=limit)
+                source_files[spec] = dataset_path(DATASETS[spec])
+                if demo_file:
+                    demo_paths[spec] = str(resolve_demo_jsonl_path(source_files[spec], demo_file=demo_file))
+                continue
 
-        if dataset_arg.endswith(".jsonl") or os.path.isfile(dataset_arg):
-            ds_name = infer_procedural_dataset_name(dataset_arg)
-            target_ds[ds_name] = read_from_procedural_jsonl(dataset_arg, limit=limit)
-            source_files[ds_name] = str(dataset_arg)
-            demo_path = resolve_demo_jsonl_path(dataset_arg, demo_file=demo_file)
-            if demo_path is not None:
-                demo_paths[ds_name] = str(demo_path)
-            return target_ds, source_files, demo_paths
+            if spec in PROCEDURAL_DATASETS:
+                jsonl_path = PROCEDURAL_DATASETS[spec]
+                target_ds[spec] = read_from_procedural_jsonl(jsonl_path, limit=limit)
+                source_files[spec] = jsonl_path
+                demo_path = resolve_demo_jsonl_path(jsonl_path, demo_file=demo_file)
+                if demo_path is not None:
+                    demo_paths[spec] = str(demo_path)
+                continue
 
-        print('Dataset %s not found!' % dataset_arg)
-        sys.exit(1)
+            if spec.endswith(".jsonl") or os.path.isfile(spec):
+                ds_name = infer_procedural_dataset_name(spec)
+                target_ds[ds_name] = read_from_procedural_jsonl(spec, limit=limit)
+                source_files[ds_name] = str(spec)
+                demo_path = resolve_demo_jsonl_path(spec, demo_file=demo_file)
+                if demo_path is not None:
+                    demo_paths[ds_name] = str(demo_path)
+                continue
+
+            print('Dataset %s not found!' % spec)
+            sys.exit(1)
+
+        return target_ds, source_files, demo_paths
 
     for ds_name, filename in DATASETS.items():
         target_ds[ds_name] = read_from_labeled_dataset(filename, limit=limit)
@@ -562,7 +597,11 @@ if __name__ == "__main__":
     parser.add_argument(
         '-d',
         type=str,
-        help='dataset: cooking, wikihow, win2k, ricoreca, risec (or custom name with --input-file, or a .jsonl path)',
+        help=(
+            'dataset: cooking, wikihow, win2k, ricoreca[_test|_dev|_train|_all], '
+            'risec[_test|_dev|_train|_dev_train|_all], comma-separated list, '
+            'custom name with --input-file, or a .jsonl path'
+        ),
     )
     parser.add_argument(
         '--input-file',

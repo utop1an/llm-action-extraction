@@ -3,7 +3,6 @@
 #SBATCH --array=1-5
 #SBATCH --partition=gpu
 #SBATCH --gres=gpu:2
-#SBATCH --constraint="a100|a6000|l40s"
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=64G
 #SBATCH --time=24:00:00
