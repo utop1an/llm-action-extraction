@@ -1,4 +1,4 @@
-from .helpers import load_pkl
+from .helpers import flatten_action_predictions, load_pkl
 from .procedural_jsonl import (
     adapt_procedural_record,
     infer_procedural_dataset_name,
@@ -8,6 +8,7 @@ from .procedural_jsonl import (
 )
 
 __all__ = [
+    'flatten_action_predictions',
     'load_pkl',
     'adapt_procedural_record',
     'infer_procedural_dataset_name',

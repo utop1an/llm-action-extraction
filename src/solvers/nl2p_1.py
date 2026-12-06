@@ -1,5 +1,6 @@
 from .solver import Solver
 from src.llm import generate_prompt, generate_responses
+from src.utils import flatten_action_predictions
 import json
 import re
 import os
@@ -31,8 +32,7 @@ class NL2P_1(Solver):
         try:
             m = re.search(r"```(?:json|jsonc)?\s*([\s\S]*?)\s*```", string, re.I)
             payload = m.group(1).strip() if m else string
-            obj = json.loads(payload)
-            return obj
+            return flatten_action_predictions(json.loads(payload))
         except json.JSONDecodeError as e:
             print("JSONDecodeError:", e)
             return None
