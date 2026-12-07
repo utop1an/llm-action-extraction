@@ -1,0 +1,16 @@
+{
+  "arm": "ceasdrl_id",
+  "seed": 0,
+  "split_sha256": "d53052d085ff2420d47dc31ad2f850d7bf0775a389c86ff6e6c61ef7e2077b01",
+  "feature_cache": "C:\\anu\\llm-action-extraction\\results\\ceasdrl_two_source_v1_seed0\\features",
+  "paired_ood_directory": "C:\\anu\\llm-action-extraction\\results\\ceasdrl_two_source_v1_seed0_retry1",
+  "device": "NVIDIA GeForce RTX 4070",
+  "torch_version": "2.8.0+cu128",
+  "source_hashes": {
+    "run_id.py": "517bfac5b3ec801c4e1c12ad4e9e7ffe05a0b1a3b1a5b0a7c76ae42c8a082e8c",
+    "train_ceasdrl_two_source.py": "60b6cb3acc050aff0a7157ab12f770711b26a8deb3c989a97faf23780c951336",
+    "ceasdrl_torch.py": "95fc0b6d017cd02eae6e73e442d4d87354208961a977801023a509f1716172b7",
+    "evaluation.py": "fe1e5b1caebe3aec05138565206ef462da1da0a6c5f8a21f5eec97ea050e50e5",
+    "evaluation_helpers.py": "5d06e86f69979b7418e96ef7c2cda1838e4ee73d85d9a7adf20b0b77913cfa8b"
+  }
+}

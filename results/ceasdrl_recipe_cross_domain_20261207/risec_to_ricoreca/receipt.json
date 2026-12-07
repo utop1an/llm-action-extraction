@@ -1,0 +1,81 @@
+{
+  "source": "risec",
+  "target": "ricoreca",
+  "checkpoint_sha256": {
+    "act": "6a8d01173931d9fb1be7e3534373fdaaa18350e11c193030396e294a354ca7e2",
+    "arg": "43a5294336df9be178714d37cecac7315c155fad7e464af38acac120f01ca28c"
+  },
+  "test_sha256": "5829799da957a2ca8f6db80a696af68e45ae773aa493d723a9871876c6011d39",
+  "test_ids": [
+    "1recipe142",
+    "1recipe215",
+    "1recipe222",
+    "1recipe2418",
+    "1recipe893",
+    "4recipe100",
+    "4recipe133",
+    "4recipe153",
+    "4recipe161",
+    "4recipe168",
+    "4recipe203",
+    "4recipe214",
+    "4recipe226",
+    "4recipe309",
+    "4recipe338",
+    "4recipe350",
+    "4recipe408",
+    "4recipe41",
+    "4recipe433",
+    "4recipe435",
+    "4recipe438",
+    "4recipe461",
+    "4recipe491",
+    "4recipe521",
+    "4recipe574",
+    "4recipe597",
+    "4recipe6",
+    "4recipe682",
+    "4recipe712",
+    "4recipe717",
+    "4recipe73",
+    "4recipe797"
+  ],
+  "id_metrics": {
+    "action_name": {
+      "precision": 0.954,
+      "recall": 0.9835051546391752,
+      "f1": 0.9685279187817258,
+      "right": 477,
+      "predicted": 500,
+      "gold": 485
+    },
+    "linked_argument_name": {
+      "precision": 0.5208791208791209,
+      "recall": 0.7596153846153846,
+      "f1": 0.6179921773142112,
+      "right": 711,
+      "predicted": 1365,
+      "gold": 936
+    }
+  },
+  "ood_metrics": {
+    "action_name": {
+      "precision": 0.8157894736842105,
+      "recall": 0.7670103092783506,
+      "f1": 0.7906482465462275,
+      "right": 372,
+      "predicted": 456,
+      "gold": 485
+    },
+    "linked_argument_name": {
+      "precision": 0.3541453428863869,
+      "recall": 0.3696581196581197,
+      "f1": 0.36173549398849975,
+      "right": 346,
+      "predicted": 977,
+      "gold": 936
+    }
+  },
+  "source_train_dev_normalized_full_text_matches": [],
+  "scoring_script_sha256": "76ca155584b3a79adba6d27e5377528f73f25693bbca4bfe686d458c68098176"
+}

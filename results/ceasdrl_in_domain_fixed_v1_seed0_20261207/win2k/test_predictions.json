@@ -1,0 +1,2022 @@
+[
+  {
+    "dataset": "win2k",
+    "doc_id": 1,
+    "prediction": [
+      {
+        "verb": "Click",
+        "arguments": [
+          "start"
+        ]
+      },
+      {
+        "verb": "point",
+        "arguments": [
+          "settings"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "control",
+          "panel"
+        ]
+      },
+      {
+        "verb": "double-click",
+        "arguments": [
+          "regional",
+          "options"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": []
+      },
+      {
+        "verb": "select",
+        "arguments": [
+          "japanese",
+          "check",
+          "box"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "japanese"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "ok"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 5,
+    "prediction": [
+      {
+        "verb": "Start",
+        "arguments": [
+          "internet",
+          "explorer"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "internet",
+          "options"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "advanced",
+          "tab"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": []
+      },
+      {
+        "verb": "clear",
+        "arguments": []
+      },
+      {
+        "verb": "select",
+        "arguments": [
+          "box"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "ok"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 16,
+    "prediction": [
+      {
+        "verb": "Click",
+        "arguments": [
+          "start"
+        ]
+      },
+      {
+        "verb": "point",
+        "arguments": [
+          "programs"
+        ]
+      },
+      {
+        "verb": "point",
+        "arguments": [
+          "accessories"
+        ]
+      },
+      {
+        "verb": "point",
+        "arguments": [
+          "accessability"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "magnifier"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "follow",
+          "mouse",
+          "cursor",
+          "check",
+          "box"
+        ]
+      },
+      {
+        "verb": "select",
+        "arguments": [
+          "it"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "exit"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 18,
+    "prediction": [
+      {
+        "verb": "Click",
+        "arguments": [
+          "start"
+        ]
+      },
+      {
+        "verb": "point",
+        "arguments": [
+          "settings"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "control",
+          "panel"
+        ]
+      },
+      {
+        "verb": "Double-Click",
+        "arguments": [
+          "users",
+          "and",
+          "passwords"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "advanced"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 19,
+    "prediction": [
+      {
+        "verb": "Click",
+        "arguments": [
+          "start"
+        ]
+      },
+      {
+        "verb": "point",
+        "arguments": [
+          "settings"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "control",
+          "panel"
+        ]
+      },
+      {
+        "verb": "Double-Click",
+        "arguments": [
+          "users",
+          "and",
+          "passwords"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": []
+      },
+      {
+        "verb": "select",
+        "arguments": [
+          "users"
+        ]
+      },
+      {
+        "verb": "enter",
+        "arguments": [
+          "user",
+          "name"
+        ]
+      },
+      {
+        "verb": "use",
+        "arguments": [
+          "computer",
+          "check",
+          "box"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 27,
+    "prediction": [
+      {
+        "verb": "Click",
+        "arguments": [
+          "start"
+        ]
+      },
+      {
+        "verb": "point",
+        "arguments": [
+          "settings"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "control",
+          "panel"
+        ]
+      },
+      {
+        "verb": "Double-Click",
+        "arguments": [
+          "administrative",
+          "tools"
+        ]
+      },
+      {
+        "verb": "double-click",
+        "arguments": [
+          "event",
+          "viewer"
+        ]
+      },
+      {
+        "verb": "Right-Click",
+        "arguments": [
+          "system",
+          "log",
+          "file"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "properties"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "overwrite"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "ok"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 40,
+    "prediction": [
+      {
+        "verb": "Click",
+        "arguments": [
+          "start"
+        ]
+      },
+      {
+        "verb": "point",
+        "arguments": [
+          "programs"
+        ]
+      },
+      {
+        "verb": "point",
+        "arguments": [
+          "administrative",
+          "tools"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "services"
+        ]
+      },
+      {
+        "verb": "Right-Click",
+        "arguments": [
+          "internet",
+          "connection",
+          "sharing"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "properties"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "disabled"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "stop"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "ok"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 49,
+    "prediction": [
+      {
+        "verb": "Click",
+        "arguments": [
+          "start"
+        ]
+      },
+      {
+        "verb": "point",
+        "arguments": [
+          "settings"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "network",
+          "dial-up",
+          "connection"
+        ]
+      },
+      {
+        "verb": "Right-Click",
+        "arguments": [
+          "local",
+          "area",
+          "connection"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "properties"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "internet",
+          "protocol",
+          "(tcp/ip)"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "properties"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "advanced"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "wins",
+          "tab"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "enable",
+          "netbios",
+          "tcp/ip"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "ok"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "ok"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "ok"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 53,
+    "prediction": [
+      {
+        "verb": "Click",
+        "arguments": [
+          "internet",
+          "options"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "security",
+          "tab"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "internet"
+        ]
+      },
+      {
+        "verb": "select",
+        "arguments": [
+          "web",
+          "content",
+          "zone"
+        ]
+      },
+      {
+        "verb": "specify",
+        "arguments": [
+          "security",
+          "settings",
+          "section"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "custom",
+          "level"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "disable"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "ok"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 57,
+    "prediction": [
+      {
+        "verb": "In",
+        "arguments": [
+          "internet",
+          "explorer"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "internet",
+          "options"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "languages"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "english",
+          "states][en-us]"
+        ]
+      },
+      {
+        "verb": "[united",
+        "arguments": [
+          "states][en-us]"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "ok"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "ok"
+        ]
+      },
+      {
+        "verb": "close",
+        "arguments": [
+          "language",
+          "preference",
+          "dialog",
+          "box"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "ok"
+        ]
+      },
+      {
+        "verb": "close",
+        "arguments": [
+          "internet",
+          "options",
+          "dialog",
+          "box"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 58,
+    "prediction": [
+      {
+        "verb": "In",
+        "arguments": [
+          "internet",
+          "explorer"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "internet",
+          "options"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "advanced"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": []
+      },
+      {
+        "verb": "select",
+        "arguments": [
+          "override",
+          "automatic",
+          "cookie",
+          "handling",
+          "check",
+          "box"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "prompt"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "ok",
+          "twice"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 59,
+    "prediction": [
+      {
+        "verb": "In",
+        "arguments": [
+          "control",
+          "panel",
+          "display"
+        ]
+      },
+      {
+        "verb": "double-click",
+        "arguments": [
+          "display"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "none"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "ok"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 63,
+    "prediction": [
+      {
+        "verb": "Click",
+        "arguments": [
+          "start"
+        ]
+      },
+      {
+        "verb": "point",
+        "arguments": [
+          "settings"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "control",
+          "panel"
+        ]
+      },
+      {
+        "verb": "Double-Click",
+        "arguments": [
+          "system"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "network",
+          "id"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "next"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "this",
+          "computer",
+          "is"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "next"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "users"
+        ]
+      },
+      {
+        "verb": "enter",
+        "arguments": [
+          "user",
+          "name",
+          "password"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "next"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "finish"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 82,
+    "prediction": [
+      {
+        "verb": "Click",
+        "arguments": [
+          "start"
+        ]
+      },
+      {
+        "verb": "point",
+        "arguments": [
+          "search"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "files",
+          "folders"
+        ]
+      },
+      {
+        "verb": "type",
+        "arguments": [
+          "riched20.dll"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "search",
+          "now"
+        ]
+      },
+      {
+        "verb": "right-click",
+        "arguments": [
+          "riched20.dll"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 89,
+    "prediction": [
+      {
+        "verb": "Click",
+        "arguments": [
+          "start"
+        ]
+      },
+      {
+        "verb": "point",
+        "arguments": [
+          "settings"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "control",
+          "panel"
+        ]
+      },
+      {
+        "verb": "Double-Click",
+        "arguments": [
+          "power",
+          "options"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "power",
+          "schemes",
+          "tab"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 91,
+    "prediction": [
+      {
+        "verb": "Click",
+        "arguments": [
+          "start"
+        ]
+      },
+      {
+        "verb": "point",
+        "arguments": [
+          "settings"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "control",
+          "panel"
+        ]
+      },
+      {
+        "verb": "double-click",
+        "arguments": [
+          "system"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "hardware",
+          "tab"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "device",
+          "manager"
+        ]
+      },
+      {
+        "verb": "Double-Click",
+        "arguments": [
+          "modems",
+          "branch"
+        ]
+      },
+      {
+        "verb": "expand",
+        "arguments": [
+          "56000",
+          "bps",
+          "v90",
+          "modem"
+        ]
+      },
+      {
+        "verb": "right-click",
+        "arguments": [
+          "56000",
+          "bps",
+          "v90",
+          "modem"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "properties"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "modem",
+          "tab"
+        ]
+      },
+      {
+        "verb": "Change",
+        "arguments": [
+          "maximum",
+          "port",
+          "speed"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "ok"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 92,
+    "prediction": [
+      {
+        "verb": "Click",
+        "arguments": [
+          "start"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "run"
+        ]
+      },
+      {
+        "verb": "type",
+        "arguments": [
+          "regsvr32",
+          "/u",
+          "inseng.dll"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "ok"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "ok"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "start"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "run"
+        ]
+      },
+      {
+        "verb": "type",
+        "arguments": [
+          "regsvr32",
+          "inseng.dll"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "ok"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "ok"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 94,
+    "prediction": [
+      {
+        "verb": "Click",
+        "arguments": [
+          "start"
+        ]
+      },
+      {
+        "verb": "point",
+        "arguments": [
+          "settings"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "control",
+          "panel"
+        ]
+      },
+      {
+        "verb": "double-click",
+        "arguments": [
+          "administrative",
+          "tools"
+        ]
+      },
+      {
+        "verb": "double-click",
+        "arguments": [
+          "computer",
+          "management"
+        ]
+      },
+      {
+        "verb": "expand",
+        "arguments": [
+          "storage",
+          "branch"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "disk",
+          "management",
+          "folder"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "restore",
+          "basic",
+          "disk",
+          "configuration"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 95,
+    "prediction": [
+      {
+        "verb": "Right-Click",
+        "arguments": [
+          "my",
+          "network",
+          "places"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "properties"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "optional",
+          "networking",
+          "components"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": []
+      },
+      {
+        "verb": "select",
+        "arguments": [
+          "networking",
+          "services",
+          "check",
+          "box"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "details"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": []
+      },
+      {
+        "verb": "select",
+        "arguments": [
+          "rip",
+          "listener",
+          "check",
+          "box"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "ok"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "next"
+        ]
+      },
+      {
+        "verb": "Insert",
+        "arguments": [
+          "operating",
+          "system",
+          "installation",
+          "disc"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "ok",
+          "dns"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 100,
+    "prediction": [
+      {
+        "verb": "Click",
+        "arguments": [
+          "start"
+        ]
+      },
+      {
+        "verb": "point",
+        "arguments": [
+          "programs"
+        ]
+      },
+      {
+        "verb": "point",
+        "arguments": [
+          "administrative",
+          "tools"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "computer",
+          "management"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "device",
+          "manager"
+        ]
+      },
+      {
+        "verb": "Expand",
+        "arguments": [
+          "modem",
+          "branch"
+        ]
+      },
+      {
+        "verb": "right-click",
+        "arguments": [
+          "your",
+          "modem"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "properties"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "advanced",
+          "tab"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "change",
+          "default",
+          "preferences"
+        ]
+      },
+      {
+        "verb": "Configure",
+        "arguments": [
+          "modem",
+          "settings"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "ok"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "ok"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 101,
+    "prediction": [
+      {
+        "verb": "Click",
+        "arguments": [
+          "start"
+        ]
+      },
+      {
+        "verb": "point",
+        "arguments": [
+          "settings"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "control",
+          "panel"
+        ]
+      },
+      {
+        "verb": "Double-Click",
+        "arguments": [
+          "display"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "scrollbar"
+        ]
+      },
+      {
+        "verb": "decrease",
+        "arguments": [
+          "size"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "ok"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 108,
+    "prediction": [
+      {
+        "verb": "Click",
+        "arguments": [
+          "start"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "settings"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "control",
+          "panel"
+        ]
+      },
+      {
+        "verb": "Double-Click",
+        "arguments": [
+          "phone",
+          "and",
+          "modem",
+          "options"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "modems",
+          "tab"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "modem",
+          "that"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "remove"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "yes",
+          "response"
+        ]
+      },
+      {
+        "verb": "remove",
+        "arguments": [
+          "selected",
+          "modem(s)"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 110,
+    "prediction": [
+      {
+        "verb": "Click",
+        "arguments": [
+          "start"
+        ]
+      },
+      {
+        "verb": "point",
+        "arguments": [
+          "settings"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "control",
+          "panel"
+        ]
+      },
+      {
+        "verb": "Double-Click",
+        "arguments": [
+          "system"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "user",
+          "profiles"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "administrator"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "copy"
+        ]
+      },
+      {
+        "verb": "type",
+        "arguments": [
+          "following",
+          "line",
+          "user"
+        ]
+      },
+      {
+        "verb": "%systemroot%\\profiles\\default",
+        "arguments": [
+          "user"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "change"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "name"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "everyone"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "add"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "ok"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 112,
+    "prediction": [
+      {
+        "verb": "Click",
+        "arguments": [
+          "start"
+        ]
+      },
+      {
+        "verb": "point",
+        "arguments": [
+          "settings"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "control",
+          "panel"
+        ]
+      },
+      {
+        "verb": "Double-Click",
+        "arguments": [
+          "administrative",
+          "tools"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "services"
+        ]
+      },
+      {
+        "verb": "Right-Click",
+        "arguments": [
+          "netmeeting",
+          "remote",
+          "desktop",
+          "sharing"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "properties"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "disabled"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "ok"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 119,
+    "prediction": [
+      {
+        "verb": "Click",
+        "arguments": [
+          "start"
+        ]
+      },
+      {
+        "verb": "point",
+        "arguments": [
+          "programs"
+        ]
+      },
+      {
+        "verb": "point",
+        "arguments": [
+          "administrative",
+          "tools"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "computer",
+          "management"
+        ]
+      },
+      {
+        "verb": "Double-Click",
+        "arguments": [
+          "local",
+          "users",
+          "and",
+          "groups"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "users"
+        ]
+      },
+      {
+        "verb": "double-click",
+        "arguments": [
+          "user"
+        ]
+      },
+      {
+        "verb": "add",
+        "arguments": [
+          "administrator"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "member",
+          "tab"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "add"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "administrators"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "add"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "ok"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "ok"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 126,
+    "prediction": [
+      {
+        "verb": "Click",
+        "arguments": [
+          "start"
+        ]
+      },
+      {
+        "verb": "point",
+        "arguments": [
+          "settings"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "control",
+          "panel"
+        ]
+      },
+      {
+        "verb": "double-click",
+        "arguments": [
+          "internet",
+          "options"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "disable"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 135,
+    "prediction": [
+      {
+        "verb": "Click",
+        "arguments": [
+          "start"
+        ]
+      },
+      {
+        "verb": "point",
+        "arguments": [
+          "settings"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "control",
+          "panel"
+        ]
+      },
+      {
+        "verb": "double-click",
+        "arguments": [
+          "scheduled",
+          "tasks"
+        ]
+      },
+      {
+        "verb": "Right-Click",
+        "arguments": [
+          "task",
+          "you"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "properties"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": []
+      },
+      {
+        "verb": "clear",
+        "arguments": [
+          "task"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "ok"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 139,
+    "prediction": [
+      {
+        "verb": "In",
+        "arguments": [
+          "control",
+          "panel",
+          "system"
+        ]
+      },
+      {
+        "verb": "double-click",
+        "arguments": [
+          "system",
+          "hardware"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "hardware"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "device",
+          "manager"
+        ]
+      },
+      {
+        "verb": "Expand",
+        "arguments": [
+          "ide",
+          "ata/atapi",
+          "controllers"
+        ]
+      },
+      {
+        "verb": "right-click",
+        "arguments": [
+          "pci",
+          "bus",
+          "master",
+          "ide",
+          "controller"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "properties"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "driver"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "update",
+          "driver"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "next"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "display",
+          "list"
+        ]
+      },
+      {
+        "verb": "choose",
+        "arguments": [
+          "specific",
+          "driver"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "next"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "show",
+          "hardware"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "standard",
+          "ide",
+          "ata/atapi",
+          "controllers"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "standard",
+          "ide/esdi",
+          "hard",
+          "disk",
+          "controllers"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 141,
+    "prediction": [
+      {
+        "verb": "Click",
+        "arguments": [
+          "internet",
+          "options"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "security",
+          "tab"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": [
+          "internet"
+        ]
+      },
+      {
+        "verb": "select",
+        "arguments": [
+          "web",
+          "content",
+          "zone"
+        ]
+      },
+      {
+        "verb": "specify",
+        "arguments": [
+          "security",
+          "settings",
+          "section"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "custom",
+          "level"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "disable"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "ok"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 143,
+    "prediction": [
+      {
+        "verb": "In",
+        "arguments": [
+          "windows",
+          "explorer"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "folder",
+          "options"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "show"
+        ]
+      },
+      {
+        "verb": "Click",
+        "arguments": []
+      },
+      {
+        "verb": "clear",
+        "arguments": []
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "ok"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "win2k",
+    "doc_id": 145,
+    "prediction": [
+      {
+        "verb": "Right-Click",
+        "arguments": [
+          "my",
+          "network",
+          "places"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "properties"
+        ]
+      },
+      {
+        "verb": "Select",
+        "arguments": [
+          "internal",
+          "adapter"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "properties"
+        ]
+      },
+      {
+        "verb": "Select",
+        "arguments": [
+          "sap",
+          "agent"
+        ]
+      },
+      {
+        "verb": "click",
+        "arguments": [
+          "uninstall"
+        ]
+      }
+    ]
+  }
+]

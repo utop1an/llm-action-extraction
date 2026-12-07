@@ -15,3 +15,8 @@ hpc/evaluation.sh text eol=lf
 
 # Preserve the original annotation export, including its CRLF bytes.
 analysis/annotations/samples/sampled_A.csv -text
+
+# Preserve file digests in the frozen cEASDRL experiment receipts.
+results/ceasdrl_in_domain_fixed_v1_seed0_20261207/** -text
+results/ceasdrl_recipe_cross_domain_20261207/** -text
+results/ceasdrl_siqi_fixed_test_20261207/** -text
