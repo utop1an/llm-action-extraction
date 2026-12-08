@@ -24,6 +24,7 @@ dependencies = [
     "spacy==3.8.7",
     "jupyter>=1.1.1",
     "click",
+    "rouge-score",
 ]
 
 [project.optional-dependencies]
