@@ -4,6 +4,7 @@ import argparse
 import csv
 from functools import lru_cache
 from pathlib import Path
+import re
 
 from rouge_score import rouge_scorer
 
@@ -22,21 +23,21 @@ EXCLUSIVE_ACTION = 3
 
 _verb_tokens = lru_cache(maxsize=4096)(action_lemma_tokens)
 _ROUGE_SCORER = rouge_scorer.RougeScorer(["rougeL"], use_stemmer=True)
+_STOPWORDS_PATH = Path(__file__).resolve().parent / "config" / "snowball_english_no_negation.txt"
+_STOPWORD_SUFFIX_RE = re.compile(r"(?<=[a-z0-9])\s*['’]\s*(d|ll|m|re|s|ve)(?![a-z0-9])")
+_STOPWORD_TOKEN_RE = re.compile(r"[a-z0-9]+(?:'[a-z0-9]+)*")
 
 
-def filter_essential_actions(items):
-    """Return shallow copies of items keeping only essential gold actions."""
-    return [
-        {
-            **item,
-            "acts": [
-                action
-                for action in item["acts"]
-                if action.get("act_type") == ESSENTIAL_ACTION
-            ],
-        }
-        for item in items
-    ]
+def _load_stopwords(path: Path = _STOPWORDS_PATH) -> frozenset[str]:
+    with path.open(encoding="utf-8") as stream:
+        return frozenset(
+            line.strip().lower()
+            for line in stream
+            if line.strip() and not line.lstrip().startswith("#")
+        )
+
+
+STOP_WORDS = _load_stopwords()
 
 
 def _action_units(annotations):
@@ -75,10 +76,29 @@ def _gold_argument_references(action, words) -> list[str]:
     return references
 
 
-def _argument_rouge_l_f1(action, prediction, words, scorer=_ROUGE_SCORER) -> float:
+def _strip_stopwords(text: str, stopwords=STOP_WORDS) -> str:
+    """Remove English stop words after rejoining split contractions ('m, 're, 's, 've, 'd, 'll)."""
+    normalized = _STOPWORD_SUFFIX_RE.sub(r"'\1", text.lower()).replace("’", "'")
+    return " ".join(
+        token
+        for token in _STOPWORD_TOKEN_RE.findall(normalized)
+        if token not in stopwords
+    )
+
+
+def _argument_rouge_l_f1(
+    action,
+    prediction,
+    words,
+    scorer=_ROUGE_SCORER,
+    strip_stopwords: bool = False,
+) -> float:
     """Return ROUGE-L F1 between a matched gold action's arguments and predicted arguments."""
     references = _gold_argument_references(action, words)
     pred_text = " ".join(normalize_args(prediction.get("arguments"))).strip()
+    if strip_stopwords:
+        references = [cleaned for ref in references if (cleaned := _strip_stopwords(ref))]
+        pred_text = _strip_stopwords(pred_text)
     if not references and not pred_text:
         return 1.0
     if not references or not pred_text:
@@ -86,7 +106,7 @@ def _argument_rouge_l_f1(action, prediction, words, scorer=_ROUGE_SCORER) -> flo
     return scorer.score_multi(references, pred_text)["rougeL"].fmeasure
 
 
-def evaluate(items) -> tuple[float, float]:
+def evaluate(items, strip_stopwords: bool = False) -> tuple[float, float]:
     """Return pooled action F1 and macro-averaged argument ROUGE-L F1 across matched actions."""
     matched_count = gold_count = prediction_count = 0
     argument_scores = []
@@ -116,7 +136,12 @@ def evaluate(items) -> tuple[float, float]:
                     break
             if matched_action is not None:
                 argument_scores.append(
-                    _argument_rouge_l_f1(matched_action, matched_prediction, words)
+                    _argument_rouge_l_f1(
+                        matched_action,
+                        matched_prediction,
+                        words,
+                        strip_stopwords=strip_stopwords,
+                    )
                 )
             if action_type != OPTIONAL_ACTION or matched_action is not None:
                 gold_count += 1
@@ -139,9 +164,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("-d", "--directory", type=Path, required=True, help="directory with result pickles")
     parser.add_argument(
-        "--essential-only",
+        "--strip-stopwords",
         action="store_true",
-        help="evaluate gold essential actions only (exclude optional and exclusive actions)",
+        help="filter English stop words from gold and predicted arguments before ROUGE-L scoring",
     )
     args = parser.parse_args()
     result_files = sorted(path for path in args.directory.glob("*.pkl") if path.is_file())
@@ -151,17 +176,13 @@ def main():
     scores = {}
     for path in result_files:
         print(f"Evaluating {path.name}", flush=True)
-        items = load_pkl(path)
-        if args.essential_only:
-            items = filter_essential_actions(items)
-        scores[parse_result_filename(path.name)] = evaluate(items)
+        scores[parse_result_filename(path.name)] = evaluate(
+            load_pkl(path),
+            strip_stopwords=args.strip_stopwords,
+        )
 
-    output_name = (
-        "evaluation_icaps_essential_only_result.csv"
-        if args.essential_only
-        else "evaluation_icaps_result.csv"
-    )
-    output = args.directory / output_name
+    suffix = "_no_stopwords" if args.strip_stopwords else ""
+    output = args.directory / f"evaluation_icaps{suffix}_result.csv"
     with output.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.writer(stream)
         writer.writerow(["dataset", "solver", "model", "F1", "argument_rouge_l_f1"])
