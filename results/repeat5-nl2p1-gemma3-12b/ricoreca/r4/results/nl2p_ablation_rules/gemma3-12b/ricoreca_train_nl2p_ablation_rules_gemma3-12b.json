@@ -1,0 +1,3189 @@
+[
+    {
+        "dataset": "ricoreca_train",
+        "doc_id": 0,
+        "sentences": [
+            "Preheat oven to 400 degrees F ( 200 degrees C ) .",
+            "Grease a 10 inch round baking dish .",
+            "Melt butter in a large skillet over medium heat ; cook and stir onion and bell pepper until softened , about 5 minutes .",
+            "Stir in ham and continue cooking until heated through , 5 minutes more .",
+            "Beat eggs and milk in a large bowl .",
+            "Stir in Cheddar cheese and ham mixture ; season with salt and black pepper .",
+            "Pour mixture into prepared baking dish .",
+            "Bake in preheated oven until eggs are browned and puffy , about 25 minutes .",
+            "Serve warm ."
+        ],
+        "prediction": [
+            {
+                "verb": "Preheat",
+                "arguments": [
+                    "oven"
+                ]
+            },
+            {
+                "verb": "Grease",
+                "arguments": [
+                    "baking dish"
+                ]
+            },
+            {
+                "verb": "Melt",
+                "arguments": [
+                    "butter"
+                ]
+            },
+            {
+                "verb": "cook",
+                "arguments": [
+                    "onion",
+                    "bell pepper"
+                ]
+            },
+            {
+                "verb": "Stir",
+                "arguments": [
+                    "ham"
+                ]
+            },
+            {
+                "verb": "continue cooking",
+                "arguments": [
+                    "ham"
+                ]
+            },
+            {
+                "verb": "Beat",
+                "arguments": [
+                    "eggs",
+                    "milk"
+                ]
+            },
+            {
+                "verb": "Stir",
+                "arguments": [
+                    "Cheddar cheese",
+                    "ham mixture"
+                ]
+            },
+            {
+                "verb": "season",
+                "arguments": [
+                    "salt",
+                    "black pepper"
+                ]
+            },
+            {
+                "verb": "Pour",
+                "arguments": [
+                    "mixture",
+                    "baking dish"
+                ]
+            },
+            {
+                "verb": "Bake",
+                "arguments": [
+                    "eggs"
+                ]
+            },
+            {
+                "verb": "Serve",
+                "arguments": [
+                    "warm"
+                ]
+            }
+        ],
+        "gold_actions": [
+            {
+                "act_idx": 0,
+                "verb": "Preheat",
+                "obj_idxs": [
+                    [
+                        1,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "oven",
+                        "400",
+                        "degrees",
+                        "F",
+                        "(",
+                        "200",
+                        "degrees",
+                        "C",
+                        ")"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Preheat",
+                "argument_texts": [
+                    "oven",
+                    "400 degrees F (200 degrees C)"
+                ]
+            },
+            {
+                "act_idx": 12,
+                "verb": "Grease",
+                "obj_idxs": [
+                    [
+                        14,
+                        15,
+                        16,
+                        17,
+                        18
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "10",
+                        "inch",
+                        "round",
+                        "baking",
+                        "dish"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Grease",
+                "argument_texts": [
+                    "10 inch round baking dish"
+                ]
+            },
+            {
+                "act_idx": 20,
+                "verb": "Melt",
+                "obj_idxs": [
+                    [
+                        21,
+                        24,
+                        25,
+                        27,
+                        28
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "butter",
+                        "large",
+                        "skillet",
+                        "medium",
+                        "heat"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Melt",
+                "argument_texts": [
+                    "butter",
+                    "large skillet",
+                    "medium heat"
+                ]
+            },
+            {
+                "act_idx": 30,
+                "verb": "cook",
+                "obj_idxs": [
+                    [
+                        33,
+                        35,
+                        36
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "onion",
+                        "bell",
+                        "pepper"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "cook",
+                "argument_texts": [
+                    "onion",
+                    "bell pepper"
+                ]
+            },
+            {
+                "act_idx": 32,
+                "verb": "stir",
+                "obj_idxs": [
+                    [
+                        33,
+                        35,
+                        36
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "onion",
+                        "bell",
+                        "pepper"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "stir",
+                "argument_texts": [
+                    "onion",
+                    "bell pepper"
+                ]
+            },
+            {
+                "act_idx": 44,
+                "verb": "Stir",
+                "obj_idxs": [
+                    [
+                        46
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "ham"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Stir",
+                "argument_texts": [
+                    "ham"
+                ]
+            },
+            {
+                "act_idx": 49,
+                "verb": "cooking",
+                "obj_idxs": [
+                    [],
+                    []
+                ],
+                "arguments": [
+                    [],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "cooking",
+                "argument_texts": []
+            },
+            {
+                "act_idx": 58,
+                "verb": "Beat",
+                "obj_idxs": [
+                    [
+                        59,
+                        61,
+                        64,
+                        65
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "eggs",
+                        "milk",
+                        "large",
+                        "bowl"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Beat",
+                "argument_texts": [
+                    "eggs",
+                    "milk",
+                    "large bowl"
+                ]
+            },
+            {
+                "act_idx": 67,
+                "verb": "Stir",
+                "obj_idxs": [
+                    [
+                        69,
+                        70,
+                        72,
+                        73
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "Cheddar",
+                        "cheese",
+                        "ham",
+                        "mixture"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Stir",
+                "argument_texts": [
+                    "Cheddar cheese",
+                    "ham mixture"
+                ]
+            },
+            {
+                "act_idx": 75,
+                "verb": "season",
+                "obj_idxs": [
+                    [
+                        77,
+                        79,
+                        80
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "salt",
+                        "black",
+                        "pepper"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "season",
+                "argument_texts": [
+                    "salt",
+                    "black pepper"
+                ]
+            },
+            {
+                "act_idx": 82,
+                "verb": "Pour",
+                "obj_idxs": [
+                    [
+                        83,
+                        85,
+                        86,
+                        87
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "mixture",
+                        "prepared",
+                        "baking",
+                        "dish"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Pour",
+                "argument_texts": [
+                    "mixture",
+                    "prepared baking dish"
+                ]
+            },
+            {
+                "act_idx": 89,
+                "verb": "Bake",
+                "obj_idxs": [
+                    [
+                        91,
+                        92
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "preheated",
+                        "oven"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Bake",
+                "argument_texts": [
+                    "preheated oven"
+                ]
+            },
+            {
+                "act_idx": 104,
+                "verb": "Serve",
+                "obj_idxs": [
+                    [],
+                    []
+                ],
+                "arguments": [
+                    [],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Serve",
+                "argument_texts": []
+            }
+        ],
+        "record_id": "1recipe100"
+    },
+    {
+        "dataset": "ricoreca_train",
+        "doc_id": 1,
+        "sentences": [
+            "Preheat oven to 350 degrees F ( 175 degrees C ) .",
+            "Grease a 9x5 inch loaf pan .",
+            "In a large bowl , combine the sugar , flour , cinnamon walnuts , apples , and cheese .",
+            "Add the eggs , melted butter or margarine , and milk ; stir until well blended .",
+            "Pour into prepared loaf pan .",
+            "Bake in preheated oven for 1 hour , or until done .",
+            "If loaf starts to brown too much , cover with foil ."
+        ],
+        "prediction": [
+            {
+                "verb": "Preheat",
+                "arguments": [
+                    "oven"
+                ]
+            },
+            {
+                "verb": "Grease",
+                "arguments": [
+                    "loaf pan"
+                ]
+            },
+            {
+                "verb": "combine",
+                "arguments": [
+                    "sugar",
+                    "flour",
+                    "cinnamon walnuts",
+                    "apples",
+                    "cheese"
+                ]
+            },
+            {
+                "verb": "Add",
+                "arguments": [
+                    "eggs",
+                    "melted butter or margarine",
+                    "milk"
+                ]
+            },
+            {
+                "verb": "stir",
+                "arguments": [
+                    "until well blended"
+                ]
+            },
+            {
+                "verb": "Pour",
+                "arguments": [
+                    "into prepared loaf pan"
+                ]
+            },
+            {
+                "verb": "Bake",
+                "arguments": [
+                    "in preheated oven",
+                    "for 1 hour"
+                ]
+            },
+            {
+                "verb": "cover",
+                "arguments": [
+                    "with foil"
+                ]
+            }
+        ],
+        "gold_actions": [
+            {
+                "act_idx": 0,
+                "verb": "Preheat",
+                "obj_idxs": [
+                    [
+                        1,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "oven",
+                        "350",
+                        "degrees",
+                        "F",
+                        "(",
+                        "175",
+                        "degrees",
+                        "C",
+                        ")"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Preheat",
+                "argument_texts": [
+                    "oven",
+                    "350 degrees F (175 degrees C)"
+                ]
+            },
+            {
+                "act_idx": 12,
+                "verb": "Grease",
+                "obj_idxs": [
+                    [
+                        14,
+                        15,
+                        16,
+                        17
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "9x5",
+                        "inch",
+                        "loaf",
+                        "pan"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Grease",
+                "argument_texts": [
+                    "9x5 inch loaf pan"
+                ]
+            },
+            {
+                "act_idx": 24,
+                "verb": "combine",
+                "obj_idxs": [
+                    [
+                        21,
+                        22,
+                        26,
+                        28,
+                        30,
+                        31,
+                        33,
+                        36
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "large",
+                        "bowl",
+                        "sugar",
+                        "flour",
+                        "cinnamon",
+                        "walnuts",
+                        "apples",
+                        "cheese"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "combine",
+                "argument_texts": [
+                    "large bowl",
+                    "sugar",
+                    "flour",
+                    "cinnamon walnuts",
+                    "apples",
+                    "cheese"
+                ]
+            },
+            {
+                "act_idx": 38,
+                "verb": "Add",
+                "obj_idxs": [
+                    [
+                        40,
+                        42,
+                        43,
+                        45,
+                        48
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "eggs",
+                        "melted",
+                        "butter",
+                        "margarine",
+                        "milk"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Add",
+                "argument_texts": [
+                    "eggs",
+                    "melted butter",
+                    "margarine",
+                    "milk"
+                ]
+            },
+            {
+                "act_idx": 50,
+                "verb": "stir",
+                "obj_idxs": [
+                    [],
+                    []
+                ],
+                "arguments": [
+                    [],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "stir",
+                "argument_texts": []
+            },
+            {
+                "act_idx": 55,
+                "verb": "Pour",
+                "obj_idxs": [
+                    [
+                        57,
+                        58,
+                        59
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "prepared",
+                        "loaf",
+                        "pan"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Pour",
+                "argument_texts": [
+                    "prepared loaf pan"
+                ]
+            },
+            {
+                "act_idx": 61,
+                "verb": "Bake",
+                "obj_idxs": [
+                    [
+                        63,
+                        64,
+                        74,
+                        75,
+                        76,
+                        77,
+                        78,
+                        79
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "preheated",
+                        "oven",
+                        "loaf",
+                        "starts",
+                        "to",
+                        "brown",
+                        "too",
+                        "much"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Bake",
+                "argument_texts": [
+                    "preheated oven",
+                    "loaf",
+                    "starts to brown too much"
+                ]
+            },
+            {
+                "act_idx": 81,
+                "verb": "cover",
+                "obj_idxs": [
+                    [
+                        83
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "foil"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "cover",
+                "argument_texts": [
+                    "foil"
+                ]
+            }
+        ],
+        "record_id": "1recipe1045"
+    },
+    {
+        "dataset": "ricoreca_train",
+        "doc_id": 2,
+        "sentences": [
+            "Heat a non-stick skillet over medium heat .",
+            "Pour in eggs , then Spam .",
+            "Cook , stirring , until eggs are nearly done , then sprinkle cheese over , and stir until melted ."
+        ],
+        "prediction": [
+            {
+                "verb": "Heat",
+                "arguments": [
+                    "skillet"
+                ]
+            },
+            {
+                "verb": "Pour",
+                "arguments": [
+                    "eggs",
+                    "Spam"
+                ]
+            },
+            {
+                "verb": "Cook",
+                "arguments": [
+                    "eggs"
+                ]
+            },
+            {
+                "verb": "stirring",
+                "arguments": [
+                    "eggs"
+                ]
+            },
+            {
+                "verb": "sprinkle",
+                "arguments": [
+                    "cheese"
+                ]
+            },
+            {
+                "verb": "stir",
+                "arguments": [
+                    "cheese"
+                ]
+            }
+        ],
+        "gold_actions": [
+            {
+                "act_idx": 0,
+                "verb": "Heat",
+                "obj_idxs": [
+                    [
+                        2,
+                        3,
+                        5,
+                        6
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "non-stick",
+                        "skillet",
+                        "medium",
+                        "heat"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Heat",
+                "argument_texts": [
+                    "non-stick skillet",
+                    "medium heat"
+                ]
+            },
+            {
+                "act_idx": 8,
+                "verb": "Pour",
+                "obj_idxs": [
+                    [
+                        10,
+                        13
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "eggs",
+                        "Spam"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Pour",
+                "argument_texts": [
+                    "eggs",
+                    "Spam"
+                ]
+            },
+            {
+                "act_idx": 15,
+                "verb": "Cook",
+                "obj_idxs": [
+                    [],
+                    []
+                ],
+                "arguments": [
+                    [],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Cook",
+                "argument_texts": []
+            },
+            {
+                "act_idx": 17,
+                "verb": "stirring",
+                "obj_idxs": [
+                    [],
+                    []
+                ],
+                "arguments": [
+                    [],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "stirring",
+                "argument_texts": []
+            },
+            {
+                "act_idx": 26,
+                "verb": "sprinkle",
+                "obj_idxs": [
+                    [
+                        27
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "cheese"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "sprinkle",
+                "argument_texts": [
+                    "cheese"
+                ]
+            },
+            {
+                "act_idx": 31,
+                "verb": "stir",
+                "obj_idxs": [
+                    [],
+                    []
+                ],
+                "arguments": [
+                    [],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "stir",
+                "argument_texts": []
+            }
+        ],
+        "record_id": "1recipe1167"
+    },
+    {
+        "dataset": "ricoreca_train",
+        "doc_id": 3,
+        "sentences": [
+            "Preheat oven to 350 degrees F ( 175 degrees C ) .",
+            "Place sausage in a large , deep skillet .",
+            "Cook over medium-high heat until evenly brown .",
+            "Drain , crumble and set aside .",
+            "Line the bottom and sides of a 9x13 inch baking dish with crescent rolls .",
+            "Cover rolls with sausage , tomatoes , mushrooms , 1 cup Cheddar cheese and 1 cup mozzarella cheese .",
+            "Bake in preheated oven for 8 to 10 minutes or until crust is golden brown .",
+            "Remove from oven .",
+            "In a large bowl , beat together eggs , Worcestershire sauce , salt and pepper .",
+            "Pour egg mixture over crust .",
+            "Bake for another 7 to 9 minutes , or until eggs are set .",
+            "Remove from oven and sprinkle with remaining cheese ."
+        ],
+        "prediction": [
+            {
+                "verb": "Preheat",
+                "arguments": [
+                    "oven"
+                ]
+            },
+            {
+                "verb": "Place",
+                "arguments": [
+                    "sausage",
+                    "skillet"
+                ]
+            },
+            {
+                "verb": "Cook",
+                "arguments": [
+                    "sausage",
+                    "heat"
+                ]
+            },
+            {
+                "verb": "Drain",
+                "arguments": [
+                    "sausage"
+                ]
+            },
+            {
+                "verb": "crumble",
+                "arguments": [
+                    "sausage"
+                ]
+            },
+            {
+                "verb": "set aside",
+                "arguments": [
+                    "sausage"
+                ]
+            },
+            {
+                "verb": "Line",
+                "arguments": [
+                    "bottom",
+                    "sides",
+                    "dish",
+                    "rolls"
+                ]
+            },
+            {
+                "verb": "Cover",
+                "arguments": [
+                    "rolls",
+                    "sausage",
+                    "tomatoes",
+                    "mushrooms",
+                    "cheese",
+                    "cheese"
+                ]
+            },
+            {
+                "verb": "Bake",
+                "arguments": [
+                    "dish",
+                    "oven",
+                    "minutes",
+                    "crust"
+                ]
+            },
+            {
+                "verb": "Remove",
+                "arguments": [
+                    "dish",
+                    "oven"
+                ]
+            },
+            {
+                "verb": "beat",
+                "arguments": [
+                    "eggs",
+                    "sauce",
+                    "salt",
+                    "pepper"
+                ]
+            },
+            {
+                "verb": "Pour",
+                "arguments": [
+                    "mixture",
+                    "crust"
+                ]
+            },
+            {
+                "verb": "Bake",
+                "arguments": [
+                    "dish",
+                    "minutes",
+                    "eggs"
+                ]
+            },
+            {
+                "verb": "Remove",
+                "arguments": [
+                    "dish",
+                    "oven"
+                ]
+            },
+            {
+                "verb": "sprinkle",
+                "arguments": [
+                    "cheese"
+                ]
+            }
+        ],
+        "gold_actions": [
+            {
+                "act_idx": 0,
+                "verb": "Preheat",
+                "obj_idxs": [
+                    [
+                        1,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "oven",
+                        "350",
+                        "degrees",
+                        "F",
+                        "(",
+                        "175",
+                        "degrees",
+                        "C",
+                        ")"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Preheat",
+                "argument_texts": [
+                    "oven",
+                    "350 degrees F (175 degrees C)"
+                ]
+            },
+            {
+                "act_idx": 12,
+                "verb": "Place",
+                "obj_idxs": [
+                    [
+                        13,
+                        16,
+                        17,
+                        18,
+                        19
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "sausage",
+                        "large",
+                        ",",
+                        "deep",
+                        "skillet"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Place",
+                "argument_texts": [
+                    "sausage",
+                    "large, deep skillet"
+                ]
+            },
+            {
+                "act_idx": 21,
+                "verb": "Cook",
+                "obj_idxs": [
+                    [
+                        23,
+                        24
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "medium-high",
+                        "heat"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Cook",
+                "argument_texts": [
+                    "medium-high heat"
+                ]
+            },
+            {
+                "act_idx": 29,
+                "verb": "Drain",
+                "obj_idxs": [
+                    [],
+                    []
+                ],
+                "arguments": [
+                    [],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Drain",
+                "argument_texts": []
+            },
+            {
+                "act_idx": 31,
+                "verb": "crumble",
+                "obj_idxs": [
+                    [],
+                    []
+                ],
+                "arguments": [
+                    [],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "crumble",
+                "argument_texts": []
+            },
+            {
+                "act_idx": 33,
+                "verb": "set",
+                "obj_idxs": [
+                    [
+                        34
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "aside"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "set",
+                "argument_texts": [
+                    "aside"
+                ]
+            },
+            {
+                "act_idx": 36,
+                "verb": "Line",
+                "obj_idxs": [
+                    [
+                        48,
+                        49
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "crescent",
+                        "rolls"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Line",
+                "argument_texts": [
+                    "crescent rolls"
+                ]
+            },
+            {
+                "act_idx": 51,
+                "verb": "Cover",
+                "obj_idxs": [
+                    [
+                        52,
+                        54,
+                        56,
+                        58,
+                        60,
+                        61,
+                        62,
+                        63,
+                        65,
+                        66,
+                        67,
+                        68
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "rolls",
+                        "sausage",
+                        "tomatoes",
+                        "mushrooms",
+                        "1",
+                        "cup",
+                        "Cheddar",
+                        "cheese",
+                        "1",
+                        "cup",
+                        "mozzarella",
+                        "cheese"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Cover",
+                "argument_texts": [
+                    "rolls",
+                    "sausage",
+                    "tomatoes",
+                    "mushrooms",
+                    "1 cup",
+                    "Cheddar cheese",
+                    "1 cup",
+                    "mozzarella cheese"
+                ]
+            },
+            {
+                "act_idx": 70,
+                "verb": "Bake",
+                "obj_idxs": [
+                    [
+                        72,
+                        73
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "preheated",
+                        "oven"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Bake",
+                "argument_texts": [
+                    "preheated oven"
+                ]
+            },
+            {
+                "act_idx": 86,
+                "verb": "Remove",
+                "obj_idxs": [
+                    [
+                        88
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "oven"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Remove",
+                "argument_texts": [
+                    "oven"
+                ]
+            },
+            {
+                "act_idx": 95,
+                "verb": "beat",
+                "obj_idxs": [
+                    [
+                        92,
+                        93,
+                        97,
+                        99,
+                        100,
+                        102,
+                        104
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "large",
+                        "bowl",
+                        "eggs",
+                        "Worcestershire",
+                        "sauce",
+                        "salt",
+                        "pepper"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "beat",
+                "argument_texts": [
+                    "large bowl",
+                    "eggs",
+                    "Worcestershire sauce",
+                    "salt",
+                    "pepper"
+                ]
+            },
+            {
+                "act_idx": 106,
+                "verb": "Pour",
+                "obj_idxs": [
+                    [
+                        107,
+                        108,
+                        110
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "egg",
+                        "mixture",
+                        "crust"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Pour",
+                "argument_texts": [
+                    "egg mixture",
+                    "crust"
+                ]
+            },
+            {
+                "act_idx": 112,
+                "verb": "Bake",
+                "obj_idxs": [
+                    [],
+                    []
+                ],
+                "arguments": [
+                    [],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Bake",
+                "argument_texts": []
+            },
+            {
+                "act_idx": 126,
+                "verb": "Remove",
+                "obj_idxs": [
+                    [
+                        128
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "oven"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Remove",
+                "argument_texts": [
+                    "oven"
+                ]
+            },
+            {
+                "act_idx": 130,
+                "verb": "sprinkle",
+                "obj_idxs": [
+                    [
+                        132,
+                        133
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "remaining",
+                        "cheese"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "sprinkle",
+                "argument_texts": [
+                    "remaining",
+                    "cheese"
+                ]
+            }
+        ],
+        "record_id": "1recipe1179"
+    },
+    {
+        "dataset": "ricoreca_train",
+        "doc_id": 4,
+        "sentences": [
+            "Preheat an oven to 350 degrees F ( 175 degrees C ) .",
+            "Grease a 9 inch round cake pan .",
+            "Place the bacon in a large , deep skillet ; cook over medium-high heat , turning occasionally , until lightly browned but still soft , about 7 minutes .",
+            "Drain the bacon slices on a paper towel-lined plate .",
+            "Place the bacon on the bottom of the greased cake pan , overlapping slices as necessary to fit .",
+            "Sprinkle the bacon strips with the brown sugar .",
+            "Combine the prepared cake batter , maple extract , and maple syrup in a large bowl , mixing well .",
+            "Pour the batter over the brown sugar and bacon in the cake pan .",
+            "Bake in the preheated oven until a toothpick inserted in the center comes out clean , 15-20 minutes .",
+            "Cool cake slightly and remove from pan by inverting onto a serving platter .",
+            "Cut into wedges to serve ."
+        ],
+        "prediction": [
+            {
+                "verb": "Preheat",
+                "arguments": [
+                    "an oven"
+                ]
+            },
+            {
+                "verb": "grease",
+                "arguments": [
+                    "a 9 inch round cake pan"
+                ]
+            },
+            {
+                "verb": "Place",
+                "arguments": [
+                    "the bacon",
+                    "a large, deep skillet"
+                ]
+            },
+            {
+                "verb": "cook",
+                "arguments": [
+                    "bacon",
+                    "medium-high heat"
+                ]
+            },
+            {
+                "verb": "turning",
+                "arguments": [
+                    "occasionally"
+                ]
+            },
+            {
+                "verb": "Drain",
+                "arguments": [
+                    "the bacon slices",
+                    "a paper towel-lined plate"
+                ]
+            },
+            {
+                "verb": "Place",
+                "arguments": [
+                    "the bacon",
+                    "the bottom of the greased cake pan"
+                ]
+            },
+            {
+                "verb": "overlapping",
+                "arguments": [
+                    "slices"
+                ]
+            },
+            {
+                "verb": "Sprinkle",
+                "arguments": [
+                    "the bacon strips",
+                    "the brown sugar"
+                ]
+            },
+            {
+                "verb": "Combine",
+                "arguments": [
+                    "the prepared cake batter",
+                    "maple extract",
+                    "maple syrup",
+                    "a large bowl"
+                ]
+            },
+            {
+                "verb": "mixing",
+                "arguments": [
+                    "well"
+                ]
+            },
+            {
+                "verb": "Pour",
+                "arguments": [
+                    "the batter",
+                    "the brown sugar and bacon in the cake pan"
+                ]
+            },
+            {
+                "verb": "Bake",
+                "arguments": [
+                    "in the preheated oven"
+                ]
+            },
+            {
+                "verb": "inserted",
+                "arguments": [
+                    "a toothpick",
+                    "the center"
+                ]
+            },
+            {
+                "verb": "Cool",
+                "arguments": [
+                    "cake slightly"
+                ]
+            },
+            {
+                "verb": "remove",
+                "arguments": [
+                    "from pan"
+                ]
+            },
+            {
+                "verb": "inverting",
+                "arguments": [
+                    "onto a serving platter"
+                ]
+            },
+            {
+                "verb": "Cut",
+                "arguments": [
+                    "into wedges"
+                ]
+            }
+        ],
+        "gold_actions": [
+            {
+                "act_idx": 0,
+                "verb": "Preheat",
+                "obj_idxs": [
+                    [
+                        2,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "oven",
+                        "350",
+                        "degrees",
+                        "F",
+                        "(",
+                        "175",
+                        "degrees",
+                        "C",
+                        ")"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Preheat",
+                "argument_texts": [
+                    "oven",
+                    "350 degrees F (175 degrees C)"
+                ]
+            },
+            {
+                "act_idx": 13,
+                "verb": "Grease",
+                "obj_idxs": [
+                    [
+                        15,
+                        16,
+                        17,
+                        18,
+                        19
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "9",
+                        "inch",
+                        "round",
+                        "cake",
+                        "pan"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Grease",
+                "argument_texts": [
+                    "9 inch round cake pan"
+                ]
+            },
+            {
+                "act_idx": 21,
+                "verb": "Place",
+                "obj_idxs": [
+                    [
+                        23,
+                        26,
+                        27,
+                        28,
+                        29
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "bacon",
+                        "large",
+                        ",",
+                        "deep",
+                        "skillet"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Place",
+                "argument_texts": [
+                    "bacon",
+                    "large, deep skillet"
+                ]
+            },
+            {
+                "act_idx": 31,
+                "verb": "cook",
+                "obj_idxs": [
+                    [
+                        33,
+                        34
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "medium-high",
+                        "heat"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "cook",
+                "argument_texts": [
+                    "medium-high heat"
+                ]
+            },
+            {
+                "act_idx": 36,
+                "verb": "turning",
+                "obj_idxs": [
+                    [
+                        33,
+                        34
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "medium-high",
+                        "heat"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "turning",
+                "argument_texts": [
+                    "medium-high heat"
+                ]
+            },
+            {
+                "act_idx": 50,
+                "verb": "Drain",
+                "obj_idxs": [
+                    [
+                        52,
+                        53,
+                        56,
+                        57,
+                        58
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "bacon",
+                        "slices",
+                        "paper",
+                        "towel-lined",
+                        "plate"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Drain",
+                "argument_texts": [
+                    "bacon slices",
+                    "paper towel-lined plate"
+                ]
+            },
+            {
+                "act_idx": 60,
+                "verb": "Place",
+                "obj_idxs": [
+                    [
+                        62,
+                        65,
+                        68,
+                        69,
+                        70
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "bacon",
+                        "bottom",
+                        "greased",
+                        "cake",
+                        "pan"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Place",
+                "argument_texts": [
+                    "bacon",
+                    "bottom",
+                    "greased cake pan"
+                ]
+            },
+            {
+                "act_idx": 79,
+                "verb": "Sprinkle",
+                "obj_idxs": [
+                    [
+                        81,
+                        82,
+                        85,
+                        86
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "bacon",
+                        "strips",
+                        "brown",
+                        "sugar"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Sprinkle",
+                "argument_texts": [
+                    "bacon strips",
+                    "brown sugar"
+                ]
+            },
+            {
+                "act_idx": 88,
+                "verb": "Combine",
+                "obj_idxs": [
+                    [
+                        90,
+                        91,
+                        92,
+                        94,
+                        95,
+                        98,
+                        99,
+                        102,
+                        103
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "prepared",
+                        "cake",
+                        "batter",
+                        "maple",
+                        "extract",
+                        "maple",
+                        "syrup",
+                        "large",
+                        "bowl"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Combine",
+                "argument_texts": [
+                    "prepared cake batter",
+                    "maple extract",
+                    "maple syrup",
+                    "large bowl"
+                ]
+            },
+            {
+                "act_idx": 105,
+                "verb": "mixing",
+                "obj_idxs": [
+                    [
+                        90,
+                        91,
+                        92,
+                        94,
+                        95,
+                        98,
+                        99,
+                        102,
+                        103
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "prepared",
+                        "cake",
+                        "batter",
+                        "maple",
+                        "extract",
+                        "maple",
+                        "syrup",
+                        "large",
+                        "bowl"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "mixing",
+                "argument_texts": [
+                    "prepared cake batter",
+                    "maple extract",
+                    "maple syrup",
+                    "large bowl"
+                ]
+            },
+            {
+                "act_idx": 108,
+                "verb": "Pour",
+                "obj_idxs": [
+                    [
+                        110,
+                        113,
+                        114,
+                        116,
+                        119,
+                        120
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "batter",
+                        "brown",
+                        "sugar",
+                        "bacon",
+                        "cake",
+                        "pan"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Pour",
+                "argument_texts": [
+                    "batter",
+                    "brown sugar",
+                    "bacon",
+                    "cake pan"
+                ]
+            },
+            {
+                "act_idx": 122,
+                "verb": "Bake",
+                "obj_idxs": [
+                    [
+                        125,
+                        126
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "preheated",
+                        "oven"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Bake",
+                "argument_texts": [
+                    "preheated oven"
+                ]
+            },
+            {
+                "act_idx": 141,
+                "verb": "Cool",
+                "obj_idxs": [
+                    [
+                        142
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "cake"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Cool",
+                "argument_texts": [
+                    "cake"
+                ]
+            },
+            {
+                "act_idx": 145,
+                "verb": "remove",
+                "obj_idxs": [
+                    [
+                        147,
+                        153
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "pan",
+                        "platter"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "remove",
+                "argument_texts": [
+                    "pan",
+                    "platter"
+                ]
+            },
+            {
+                "act_idx": 149,
+                "verb": "inverting",
+                "obj_idxs": [
+                    [
+                        147,
+                        153
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "pan",
+                        "platter"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "inverting",
+                "argument_texts": [
+                    "pan",
+                    "platter"
+                ]
+            },
+            {
+                "act_idx": 155,
+                "verb": "Cut",
+                "obj_idxs": [
+                    [
+                        157,
+                        158,
+                        159
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "wedges",
+                        "to",
+                        "serve"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Cut",
+                "argument_texts": [
+                    "wedges",
+                    "to serve"
+                ]
+            }
+        ],
+        "record_id": "1recipe1186"
+    },
+    {
+        "dataset": "ricoreca_train",
+        "doc_id": 5,
+        "sentences": [
+            "Heat the oil in a large skillet over medium-high heat .",
+            "Add zucchini ; cook and stir until soft .",
+            "Add the onion and bell pepper , and cook until tender , about 5 minutes .",
+            "Make a clearing in the center of the skillet and pour in the eggs .",
+            "Cook and stir to scramble .",
+            "When the eggs are cooked , stir in the tomato sauce until everything is coated .",
+            "Serve warm ."
+        ],
+        "prediction": [
+            {
+                "verb": "Heat",
+                "arguments": [
+                    "oil"
+                ]
+            },
+            {
+                "verb": "Add",
+                "arguments": [
+                    "zucchini"
+                ]
+            },
+            {
+                "verb": "cook",
+                "arguments": [
+                    "zucchini"
+                ]
+            },
+            {
+                "verb": "stir",
+                "arguments": [
+                    "zucchini"
+                ]
+            },
+            {
+                "verb": "Add",
+                "arguments": [
+                    "onion",
+                    "bell pepper"
+                ]
+            },
+            {
+                "verb": "cook",
+                "arguments": [
+                    "onion",
+                    "bell pepper"
+                ]
+            },
+            {
+                "verb": "Make",
+                "arguments": [
+                    "clearing"
+                ]
+            },
+            {
+                "verb": "pour",
+                "arguments": [
+                    "eggs"
+                ]
+            },
+            {
+                "verb": "Cook",
+                "arguments": [
+                    "eggs"
+                ]
+            },
+            {
+                "verb": "stir",
+                "arguments": [
+                    "eggs"
+                ]
+            },
+            {
+                "verb": "stir",
+                "arguments": [
+                    "tomato sauce",
+                    "everything"
+                ]
+            },
+            {
+                "verb": "Serve",
+                "arguments": [
+                    "everything"
+                ]
+            }
+        ],
+        "gold_actions": [
+            {
+                "act_idx": 0,
+                "verb": "Heat",
+                "obj_idxs": [
+                    [
+                        2,
+                        5,
+                        6,
+                        8,
+                        9
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "oil",
+                        "large",
+                        "skillet",
+                        "medium-high",
+                        "heat"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Heat",
+                "argument_texts": [
+                    "oil",
+                    "large skillet",
+                    "medium-high heat"
+                ]
+            },
+            {
+                "act_idx": 11,
+                "verb": "Add",
+                "obj_idxs": [
+                    [
+                        12
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "zucchini"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Add",
+                "argument_texts": [
+                    "zucchini"
+                ]
+            },
+            {
+                "act_idx": 14,
+                "verb": "cook",
+                "obj_idxs": [
+                    [],
+                    []
+                ],
+                "arguments": [
+                    [],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "cook",
+                "argument_texts": []
+            },
+            {
+                "act_idx": 16,
+                "verb": "stir",
+                "obj_idxs": [
+                    [],
+                    []
+                ],
+                "arguments": [
+                    [],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "stir",
+                "argument_texts": []
+            },
+            {
+                "act_idx": 20,
+                "verb": "Add",
+                "obj_idxs": [
+                    [
+                        22,
+                        24,
+                        25
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "onion",
+                        "bell",
+                        "pepper"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Add",
+                "argument_texts": [
+                    "onion",
+                    "bell pepper"
+                ]
+            },
+            {
+                "act_idx": 28,
+                "verb": "cook",
+                "obj_idxs": [
+                    [],
+                    []
+                ],
+                "arguments": [
+                    [],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "cook",
+                "argument_texts": []
+            },
+            {
+                "act_idx": 36,
+                "verb": "Make",
+                "obj_idxs": [
+                    [
+                        38,
+                        41,
+                        44
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "clearing",
+                        "center",
+                        "skillet"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Make",
+                "argument_texts": [
+                    "clearing",
+                    "center",
+                    "skillet"
+                ]
+            },
+            {
+                "act_idx": 46,
+                "verb": "pour",
+                "obj_idxs": [
+                    [
+                        49
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "eggs"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "pour",
+                "argument_texts": [
+                    "eggs"
+                ]
+            },
+            {
+                "act_idx": 51,
+                "verb": "Cook",
+                "obj_idxs": [
+                    [
+                        54,
+                        55
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "to",
+                        "scramble"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Cook",
+                "argument_texts": [
+                    "to scramble"
+                ]
+            },
+            {
+                "act_idx": 53,
+                "verb": "stir",
+                "obj_idxs": [
+                    [
+                        54,
+                        55
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "to",
+                        "scramble"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "stir",
+                "argument_texts": [
+                    "to scramble"
+                ]
+            },
+            {
+                "act_idx": 63,
+                "verb": "stir",
+                "obj_idxs": [
+                    [
+                        66,
+                        67
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "tomato",
+                        "sauce"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "stir",
+                "argument_texts": [
+                    "tomato sauce"
+                ]
+            },
+            {
+                "act_idx": 73,
+                "verb": "Serve",
+                "obj_idxs": [
+                    [],
+                    []
+                ],
+                "arguments": [
+                    [],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Serve",
+                "argument_texts": []
+            }
+        ],
+        "record_id": "1recipe1430"
+    },
+    {
+        "dataset": "ricoreca_train",
+        "doc_id": 6,
+        "sentences": [
+            "Preheat a waffle iron according to manufacturer's instructions .",
+            "Mix flour , oats , sugar , baking powder , and salt in a large bowl .",
+            "Beat egg yolks in another bowl , reserving egg whites in a third bowl .",
+            "Add buttermilk , milk , and melted butter to egg yolks ; beat until well mixed .",
+            "Pour buttermilk mixture into flour mixture ; beat until batter is blended .",
+            "Beat egg whites and vanilla extract in a glass or metal bowl until soft peaks form .",
+            "Fold half the egg whites into the buttermilk batter until egg whites are incorporated ; repeat with remaining half .",
+            "Ladle batter into preheated waffle iron .",
+            "Cook until waffles are golden and crisp , about 5 minutes .",
+            "Transfer waffle to a paper towel-lined plate to prevent sogginess and repeat with remaining batter ."
+        ],
+        "prediction": [
+            {
+                "verb": "Preheat",
+                "arguments": [
+                    "waffle iron"
+                ]
+            },
+            {
+                "verb": "Mix",
+                "arguments": [
+                    "flour",
+                    "oats",
+                    "sugar",
+                    "baking powder",
+                    "salt",
+                    "large bowl"
+                ]
+            },
+            {
+                "verb": "Beat",
+                "arguments": [
+                    "egg yolks",
+                    "another bowl"
+                ]
+            },
+            {
+                "verb": "Add",
+                "arguments": [
+                    "buttermilk",
+                    "milk",
+                    "melted butter",
+                    "egg yolks"
+                ]
+            },
+            {
+                "verb": "Beat",
+                "arguments": [
+                    "buttermilk mixture",
+                    "flour mixture"
+                ]
+            },
+            {
+                "verb": "Beat",
+                "arguments": [
+                    "egg whites",
+                    "vanilla extract",
+                    "glass or metal bowl"
+                ]
+            },
+            {
+                "verb": "Fold",
+                "arguments": [
+                    "half the egg whites",
+                    "buttermilk batter"
+                ]
+            },
+            {
+                "verb": "repeat",
+                "arguments": [
+                    "with remaining half"
+                ]
+            },
+            {
+                "verb": "Ladle",
+                "arguments": [
+                    "batter",
+                    "preheated waffle iron"
+                ]
+            },
+            {
+                "verb": "Cook",
+                "arguments": [
+                    "waffles"
+                ]
+            },
+            {
+                "verb": "Transfer",
+                "arguments": [
+                    "waffle",
+                    "paper towel-lined plate"
+                ]
+            },
+            {
+                "verb": "repeat",
+                "arguments": [
+                    "with remaining batter"
+                ]
+            }
+        ],
+        "gold_actions": [
+            {
+                "act_idx": 0,
+                "verb": "Preheat",
+                "obj_idxs": [
+                    [
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "waffle",
+                        "iron",
+                        "according",
+                        "to",
+                        "manufacturer's",
+                        "instructions"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Preheat",
+                "argument_texts": [
+                    "waffle iron",
+                    "according to manufacturer's instructions"
+                ]
+            },
+            {
+                "act_idx": 9,
+                "verb": "Mix",
+                "obj_idxs": [
+                    [
+                        10,
+                        12,
+                        14,
+                        16,
+                        17,
+                        20,
+                        23,
+                        24
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "flour",
+                        "oats",
+                        "sugar",
+                        "baking",
+                        "powder",
+                        "salt",
+                        "large",
+                        "bowl"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Mix",
+                "argument_texts": [
+                    "flour",
+                    "oats",
+                    "sugar",
+                    "baking powder",
+                    "salt",
+                    "large bowl"
+                ]
+            },
+            {
+                "act_idx": 26,
+                "verb": "Beat",
+                "obj_idxs": [
+                    [
+                        27,
+                        28,
+                        30,
+                        31,
+                        34,
+                        35,
+                        38,
+                        39
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "egg",
+                        "yolks",
+                        "another",
+                        "bowl",
+                        "egg",
+                        "whites",
+                        "third",
+                        "bowl"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Beat",
+                "argument_texts": [
+                    "egg yolks",
+                    "another bowl",
+                    "egg whites",
+                    "third bowl"
+                ]
+            },
+            {
+                "act_idx": 33,
+                "verb": "reserving",
+                "obj_idxs": [
+                    [
+                        27,
+                        28,
+                        30,
+                        31,
+                        34,
+                        35,
+                        38,
+                        39
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "egg",
+                        "yolks",
+                        "another",
+                        "bowl",
+                        "egg",
+                        "whites",
+                        "third",
+                        "bowl"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "reserving",
+                "argument_texts": [
+                    "egg yolks",
+                    "another bowl",
+                    "egg whites",
+                    "third bowl"
+                ]
+            },
+            {
+                "act_idx": 41,
+                "verb": "Add",
+                "obj_idxs": [
+                    [
+                        42,
+                        44,
+                        47,
+                        48,
+                        50,
+                        51
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "buttermilk",
+                        "milk",
+                        "melted",
+                        "butter",
+                        "egg",
+                        "yolks"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Add",
+                "argument_texts": [
+                    "buttermilk",
+                    "milk",
+                    "melted butter",
+                    "egg yolks"
+                ]
+            },
+            {
+                "act_idx": 53,
+                "verb": "beat",
+                "obj_idxs": [
+                    [],
+                    []
+                ],
+                "arguments": [
+                    [],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "beat",
+                "argument_texts": []
+            },
+            {
+                "act_idx": 58,
+                "verb": "Pour",
+                "obj_idxs": [
+                    [
+                        59,
+                        60,
+                        62,
+                        63
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "buttermilk",
+                        "mixture",
+                        "flour",
+                        "mixture"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Pour",
+                "argument_texts": [
+                    "buttermilk mixture",
+                    "flour mixture"
+                ]
+            },
+            {
+                "act_idx": 65,
+                "verb": "beat",
+                "obj_idxs": [
+                    [],
+                    []
+                ],
+                "arguments": [
+                    [],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "beat",
+                "argument_texts": []
+            },
+            {
+                "act_idx": 71,
+                "verb": "Beat",
+                "obj_idxs": [
+                    [
+                        72,
+                        73,
+                        75,
+                        76,
+                        79,
+                        81,
+                        82
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "egg",
+                        "whites",
+                        "vanilla",
+                        "extract",
+                        "glass",
+                        "metal",
+                        "bowl"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Beat",
+                "argument_texts": [
+                    "egg whites",
+                    "vanilla extract",
+                    "glass",
+                    "metal bowl"
+                ]
+            },
+            {
+                "act_idx": 88,
+                "verb": "Fold",
+                "obj_idxs": [
+                    [
+                        89,
+                        91,
+                        92,
+                        95,
+                        96
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "half",
+                        "egg",
+                        "whites",
+                        "buttermilk",
+                        "batter"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Fold",
+                "argument_texts": [
+                    "half",
+                    "egg whites",
+                    "buttermilk batter"
+                ]
+            },
+            {
+                "act_idx": 108,
+                "verb": "Ladle",
+                "obj_idxs": [
+                    [
+                        109,
+                        111,
+                        112,
+                        113
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "batter",
+                        "preheated",
+                        "waffle",
+                        "iron"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Ladle",
+                "argument_texts": [
+                    "batter",
+                    "preheated waffle iron"
+                ]
+            },
+            {
+                "act_idx": 115,
+                "verb": "Cook",
+                "obj_idxs": [
+                    [],
+                    []
+                ],
+                "arguments": [
+                    [],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Cook",
+                "argument_texts": []
+            },
+            {
+                "act_idx": 127,
+                "verb": "Transfer",
+                "obj_idxs": [
+                    [
+                        128,
+                        131,
+                        132,
+                        133,
+                        135,
+                        136
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "waffle",
+                        "paper",
+                        "towel-lined",
+                        "plate",
+                        "prevent",
+                        "sogginess"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Transfer",
+                "argument_texts": [
+                    "waffle",
+                    "paper towel-lined plate",
+                    "prevent sogginess"
+                ]
+            }
+        ],
+        "record_id": "1recipe1453"
+    },
+    {
+        "dataset": "ricoreca_train",
+        "doc_id": 7,
+        "sentences": [
+            "Boil water and salt in a saucepan .",
+            "Stir in quinoa ; cover , reduce heat to low , and simmer until tender , about 10 minutes .",
+            "Stir in chopped prunes , peanut butter , almond milk , cinnamon , and nutmeg .",
+            "Cover and simmer 5 more minutes ."
+        ],
+        "prediction": [
+            {
+                "verb": "Boil",
+                "arguments": [
+                    "water",
+                    "salt"
+                ]
+            },
+            {
+                "verb": "Stir",
+                "arguments": [
+                    "quinoa"
+                ]
+            },
+            {
+                "verb": "reduce",
+                "arguments": [
+                    "heat"
+                ]
+            },
+            {
+                "verb": "simmer",
+                "arguments": [
+                    "it"
+                ]
+            },
+            {
+                "verb": "Stir",
+                "arguments": [
+                    "prunes",
+                    "peanut butter",
+                    "almond milk",
+                    "cinnamon",
+                    "nutmeg"
+                ]
+            },
+            {
+                "verb": "simmer",
+                "arguments": [
+                    "it"
+                ]
+            }
+        ],
+        "gold_actions": [
+            {
+                "act_idx": 0,
+                "verb": "Boil",
+                "obj_idxs": [
+                    [
+                        1,
+                        3,
+                        6
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "water",
+                        "salt",
+                        "saucepan"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Boil",
+                "argument_texts": [
+                    "water",
+                    "salt",
+                    "saucepan"
+                ]
+            },
+            {
+                "act_idx": 8,
+                "verb": "Stir",
+                "obj_idxs": [
+                    [
+                        10
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "quinoa"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Stir",
+                "argument_texts": [
+                    "quinoa"
+                ]
+            },
+            {
+                "act_idx": 12,
+                "verb": "cover",
+                "obj_idxs": [
+                    [],
+                    []
+                ],
+                "arguments": [
+                    [],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "cover",
+                "argument_texts": []
+            },
+            {
+                "act_idx": 14,
+                "verb": "reduce",
+                "obj_idxs": [
+                    [
+                        15,
+                        16,
+                        17
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "heat",
+                        "to",
+                        "low"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "reduce",
+                "argument_texts": [
+                    "heat to low"
+                ]
+            },
+            {
+                "act_idx": 20,
+                "verb": "simmer",
+                "obj_idxs": [
+                    [],
+                    []
+                ],
+                "arguments": [
+                    [],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "simmer",
+                "argument_texts": []
+            },
+            {
+                "act_idx": 28,
+                "verb": "Stir",
+                "obj_idxs": [
+                    [
+                        30,
+                        31,
+                        33,
+                        34,
+                        36,
+                        37,
+                        39,
+                        42
+                    ],
+                    []
+                ],
+                "arguments": [
+                    [
+                        "chopped",
+                        "prunes",
+                        "peanut",
+                        "butter",
+                        "almond",
+                        "milk",
+                        "cinnamon",
+                        "nutmeg"
+                    ],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Stir",
+                "argument_texts": [
+                    "chopped prunes",
+                    "peanut butter",
+                    "almond milk",
+                    "cinnamon",
+                    "nutmeg"
+                ]
+            },
+            {
+                "act_idx": 44,
+                "verb": "Cover",
+                "obj_idxs": [
+                    [],
+                    []
+                ],
+                "arguments": [
+                    [],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "Cover",
+                "argument_texts": []
+            },
+            {
+                "act_idx": 46,
+                "verb": "simmer",
+                "obj_idxs": [
+                    [],
+                    []
+                ],
+                "arguments": [
+                    [],
+                    []
+                ],
+                "act_type": 1,
+                "related_acts": [],
+                "verb_text": "simmer",
+                "argument_texts": []
+            }
+        ],
+        "record_id": "1recipe1472"
+    }
+]
