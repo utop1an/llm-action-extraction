@@ -76,13 +76,22 @@ def parse_repeat_pickle_path(exp_dir: Path, pkl_path: Path) -> dict[str, str]:
     }
 
 
-def _evaluate_one(task: tuple[Path, Path], essential_only: bool = False) -> dict[str, object]:
+def _evaluate_one(
+    task: tuple[Path, Path],
+    strip_stopwords: bool = False,
+    test_only: bool = False,
+    test_ids: dict[str, list[int | str]] | None = None,
+) -> dict[str, object]:
     exp_dir, pkl_path = task
     meta = parse_repeat_pickle_path(exp_dir, pkl_path)
     items = load_pkl(pkl_path)
-    if essential_only:
-        items = evaluation_icaps.filter_essential_actions(items)
-    action_f1, arg_rouge_l_f1 = evaluation_icaps.evaluate(items)
+    if test_only or test_ids is not None:
+        ids_by_domain = test_ids if test_ids is not None else evaluation_icaps.load_fixed_test_ids()
+        items = evaluation_icaps.filter_test_items(meta["dataset"], items, ids_by_domain, pkl_path)
+    action_f1, arg_rouge_l_f1 = evaluation_icaps.evaluate(
+        items,
+        strip_stopwords=strip_stopwords,
+    )
     return {
         **meta,
         "F1": action_f1,
@@ -153,9 +162,14 @@ def main() -> None:
         help="Output directory for per-experiment and combined CSVs (default: evaluation/icaps_repeat5)",
     )
     parser.add_argument(
-        "--essential-only",
+        "--strip-stopwords",
         action="store_true",
-        help="Evaluate gold essential actions only (exclude optional and exclusive actions)",
+        help="Filter English stop words from gold and predicted action names and arguments before scoring",
+    )
+    parser.add_argument(
+        "--test-only",
+        action="store_true",
+        help="Evaluate test splits only (skip *_dev/*_train pickles and slice cooking/wikihow/win2k to fixed receipt test_ids)",
     )
     parser.add_argument(
         "-j",
@@ -171,20 +185,41 @@ def main() -> None:
     # if not exp_dirs:
     #     parser.error(f"No directories matching {args.pattern!r} found under {args.results_root}")
 
+    test_ids = evaluation_icaps.load_fixed_test_ids() if args.test_only else None
     tasks: list[tuple[Path, Path]] = []
     for exp_dir in exp_dirs:
         pkls = sorted(p for p in exp_dir.rglob("*.pkl") if p.is_file())
+        if args.test_only:
+            pkls = [
+                p
+                for p in pkls
+                if evaluation_icaps.is_test_pickle(
+                    p,
+                    dataset=parse_repeat_pickle_path(exp_dir, p)["dataset"],
+                )
+            ]
         print(f"Found {len(pkls)} pickles in {exp_dir}", flush=True)
         tasks.extend((exp_dir, pkl) for pkl in pkls)
 
     if not tasks:
-        parser.error(f"No .pkl files found under {args.results_root / args.pattern}")
+        parser.error(f"No .pkl files found under {args.results_root / pattern}")
 
     print(f"Evaluating {len(tasks)} pickles using {max(1, args.jobs)} worker(s)...", flush=True)
     if args.jobs <= 1:
-        all_rows = [_evaluate_one(task, essential_only=args.essential_only) for task in tasks]
+        all_rows = [
+            _evaluate_one(
+                task,
+                strip_stopwords=args.strip_stopwords,
+                test_ids=test_ids,
+            )
+            for task in tasks
+        ]
     else:
-        worker = partial(_evaluate_one, essential_only=args.essential_only)
+        worker = partial(
+            _evaluate_one,
+            strip_stopwords=args.strip_stopwords,
+            test_ids=test_ids,
+        )
         with ProcessPoolExecutor(max_workers=args.jobs) as pool:
             all_rows = list(pool.map(worker, tasks))
     all_rows.sort(
@@ -208,7 +243,11 @@ def main() -> None:
     #     write_csv(exp_out / "evaluation_icaps_summary.csv", SUMMARY_FIELDS, summarize_rows(exp_rows))
 
     all_summary = summarize_rows(all_rows)
-    suffix = "_essential_only" if args.essential_only else ""
+    suffix = ""
+    if args.test_only:
+        suffix += "_test_only"
+    if args.strip_stopwords:
+        suffix += "_no_stopwords"
     write_csv(args.output_dir / f"all_per_run{suffix}.csv", PER_RUN_FIELDS, all_rows)
     write_csv(args.output_dir / f"all_summary{suffix}.csv", SUMMARY_FIELDS, all_summary)
 
