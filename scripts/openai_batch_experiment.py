@@ -35,16 +35,20 @@ if str(ROOT) not in sys.path:
 
 from experiment import (  # noqa: E402
     DATASETS,
+    PROCEDURAL_DATASETS,
+    PROCEDURAL_DATASET_GROUPS,
     RESULTS_DIR,
     build_result_record,
     dataset_path,
     load_coref_texts,
     read_from_labeled_dataset,
+    read_from_procedural_jsonl,
     sample_to_input_text,
 )
 from src.llm import MODELS, generate_prompt  # noqa: E402
 from src.solvers import GPT3ToPlan, NL2P_1, NL2P_1_Ablation, NL2P_Minimal  # noqa: E402
 from src.solvers.nl2p_1 import NL2P_WithoutDefinitions, NL2P_WithoutRules
+from src.utils import infer_procedural_dataset_name, resolve_demo_jsonl_path  # noqa: E402
 
 
 from src.result_paths import run_directory
@@ -129,14 +133,140 @@ def build_chat_body(model_key: str, prompt: str, temperature: float, api_model: 
     return body
 
 
-def build_solver(solver_name: str, model_name: str, datasets: dict[str, list[dict[str, Any]]] | None = None, selection_seed: int | None = None):
+def build_solver(
+    solver_name: str,
+    model_name: str,
+    datasets: dict[str, list[dict[str, Any]]] | None = None,
+    selection_seed: int | None = None,
+    demo_datasets: dict[str, list[dict[str, Any]]] | None = None,
+):
     if solver_name in {"gpt3_to_plan", "gpt3_to_plan_random"}:
         return GPT3ToPlan(
-            datasets=datasets or {}, model_name=model_name,
+            datasets=datasets or {},
+            model_name=model_name,
             example_selection="random" if solver_name == "gpt3_to_plan_random" else "op_ex",
             selection_seed=selection_seed,
+            demo_datasets=demo_datasets or None,
         )
     return SUPPORTED_SOLVERS[solver_name](model_name=model_name)
+
+
+def _resolve_existing_path(path_str: str | Path) -> Path:
+    path = Path(path_str)
+    if path.is_file() or path.is_absolute():
+        return path
+    candidate = ROOT / path
+    if candidate.is_file():
+        return candidate
+    return path
+
+
+def expand_dataset_specs(dataset_arg: str) -> list[str]:
+    """Expand a CLI `-d` spec into an ordered, deduplicated list of dataset tokens."""
+    if os.path.isfile(dataset_arg):
+        return [dataset_arg]
+    raw_items = [part.strip() for part in dataset_arg.split(",") if part.strip()]
+    expanded: list[str] = []
+    seen: set[str] = set()
+    for item in raw_items:
+        targets = PROCEDURAL_DATASET_GROUPS.get(item, (item,))
+        for target in targets:
+            if target not in seen:
+                seen.add(target)
+                expanded.append(target)
+    return expanded
+
+
+def load_target_datasets(
+    args: argparse.Namespace,
+) -> tuple[dict[str, list[dict[str, Any]]], dict[str, str], dict[str, str]]:
+    """Resolve CLI dataset selection into `(datasets, source_files, demo_paths)`."""
+    input_file = getattr(args, "input_file", None)
+    demo_file = getattr(args, "demo_file", None)
+    dataset_arg = getattr(args, "d", None)
+    limit = getattr(args, "l", None)
+
+    datasets: dict[str, list[dict[str, Any]]] = {}
+    source_files: dict[str, str] = {}
+    demo_paths: dict[str, str] = {}
+
+    if input_file:
+        resolved_input = _resolve_existing_path(input_file)
+        ds_name = dataset_arg or infer_procedural_dataset_name(resolved_input)
+        datasets[ds_name] = read_from_procedural_jsonl(resolved_input, limit=limit)
+        source_files[ds_name] = str(resolved_input)
+        resolved_demo = _resolve_existing_path(demo_file) if demo_file else None
+        demo_path = resolve_demo_jsonl_path(resolved_input, demo_file=resolved_demo)
+        if demo_path is not None:
+            demo_paths[ds_name] = str(demo_path)
+        return datasets, source_files, demo_paths
+
+    if dataset_arg:
+        specs = expand_dataset_specs(dataset_arg)
+        if not specs:
+            raise ValueError(f"Unknown dataset {dataset_arg!r}")
+
+        resolved_demo = _resolve_existing_path(demo_file) if demo_file else None
+        for spec in specs:
+            if spec in DATASETS:
+                datasets[spec] = read_from_labeled_dataset(DATASETS[spec], limit=limit)
+                source_files[spec] = dataset_path(DATASETS[spec])
+                if resolved_demo is not None:
+                    demo_paths[spec] = str(resolve_demo_jsonl_path(source_files[spec], demo_file=resolved_demo))
+                continue
+
+            if spec in PROCEDURAL_DATASETS:
+                jsonl_path = _resolve_existing_path(PROCEDURAL_DATASETS[spec])
+                datasets[spec] = read_from_procedural_jsonl(jsonl_path, limit=limit)
+                source_files[spec] = str(jsonl_path)
+                demo_path = resolve_demo_jsonl_path(jsonl_path, demo_file=resolved_demo)
+                if demo_path is not None:
+                    demo_paths[spec] = str(demo_path)
+                continue
+
+            if spec.endswith(".jsonl") or os.path.isfile(spec):
+                jsonl_path = _resolve_existing_path(spec)
+                ds_name = infer_procedural_dataset_name(jsonl_path)
+                datasets[ds_name] = read_from_procedural_jsonl(jsonl_path, limit=limit)
+                source_files[ds_name] = str(jsonl_path)
+                demo_path = resolve_demo_jsonl_path(jsonl_path, demo_file=resolved_demo)
+                if demo_path is not None:
+                    demo_paths[ds_name] = str(demo_path)
+                continue
+
+            available = sorted(set(DATASETS) | set(PROCEDURAL_DATASETS) | set(PROCEDURAL_DATASET_GROUPS))
+            raise ValueError(f"Unknown dataset {spec}. Available: {available}")
+
+        return datasets, source_files, demo_paths
+
+    for ds_name, filename in DATASETS.items():
+        datasets[ds_name] = read_from_labeled_dataset(filename, limit=limit)
+        source_files[ds_name] = dataset_path(filename)
+    return datasets, source_files, demo_paths
+
+
+def _load_dataset_for_collect(manifest: dict[str, Any], ds_name: str) -> list[dict[str, Any]]:
+    limit = manifest.get("limit")
+    source_file = (manifest.get("source_files") or {}).get(ds_name)
+    if not source_file:
+        for record in manifest.get("records") or []:
+            if record.get("dataset") == ds_name and record.get("source_file"):
+                source_file = record["source_file"]
+                break
+
+    if source_file and str(source_file).endswith(".jsonl"):
+        return read_from_procedural_jsonl(_resolve_existing_path(source_file), limit=limit)
+
+    if ds_name in DATASETS:
+        return read_from_labeled_dataset(DATASETS[ds_name], limit=limit)
+
+    if ds_name in PROCEDURAL_DATASETS:
+        return read_from_procedural_jsonl(_resolve_existing_path(PROCEDURAL_DATASETS[ds_name]), limit=limit)
+
+    if source_file:
+        return read_from_procedural_jsonl(_resolve_existing_path(source_file), limit=limit)
+
+    raise ValueError(f"Unknown dataset {ds_name!r} in manifest and no source_file recorded")
 
 
 def build_prompt(solver, paragraph: str, ds_name: str, doc_id: int | None = None) -> str:
@@ -171,11 +301,6 @@ def prepare(args: argparse.Namespace) -> None:
     if MODELS[args.m].get("provider") != "openai":
         raise ValueError("OpenAI Batch preparation is only for provider=openai models")
 
-    target_datasets = [args.d] if args.d else list(DATASETS)
-    for ds_name in target_datasets:
-        if ds_name not in DATASETS:
-            raise ValueError(f"Unknown dataset {ds_name}. Available: {sorted(DATASETS)}")
-
     run_id = args.run_id or datetime.now().strftime("%Y%m%d-%H%M%S")
     out_dir = run_dir(args.s, args.m, run_id)
     if (out_dir / "manifest.json").exists() or (out_dir / "input.jsonl").exists():
@@ -186,23 +311,29 @@ def prepare(args: argparse.Namespace) -> None:
     if args.s != "gpt3_to_plan_random" and selection_seed is not None:
         raise ValueError("--selection-seed is only valid for gpt3_to_plan_random")
     api_model = getattr(args, "api_model", None)
+    datasets, source_files, demo_paths = load_target_datasets(args)
+    target_datasets = list(datasets)
     coref_by_domain = {
         ds_name: load_coref_texts(ds_name, coref=args.coref, coref_dir=args.coref_dir)
         for ds_name in target_datasets
     }
-    datasets = {
-        ds_name: read_from_labeled_dataset(DATASETS[ds_name], limit=args.l)
-        for ds_name in target_datasets
-    }
+
+    demo_datasets: dict[str, list[dict[str, Any]]] = {}
+    if args.s in {"gpt3_to_plan", "gpt3_to_plan_random"} and demo_paths:
+        for ds_name, demo_path in demo_paths.items():
+            demo_datasets[ds_name] = read_from_procedural_jsonl(_resolve_existing_path(demo_path))
+
     split_path = getattr(args, "example_train_split", None)
     if split_path:
         if args.s not in {"gpt3_to_plan", "gpt3_to_plan_random"} or args.l is not None:
             raise ValueError("Train-pool selection requires a two-shot solver and full domain data")
+        if demo_datasets:
+            raise ValueError("Cannot combine --example-train-split with external procedural demonstration files")
         split = load_manifest(Path(split_path))["domains"]
         train_ids = {}
         for domain, data in datasets.items():
             spec = split[domain]
-            if hashlib.sha256(Path(dataset_path(DATASETS[domain])).read_bytes()).hexdigest() != spec["sha256"]:
+            if hashlib.sha256(Path(source_files[domain]).read_bytes()).hexdigest() != spec["sha256"]:
                 raise ValueError(f"{domain}: source dataset differs from demonstration split")
             groups = spec["doc_ids"]
             all_ids = groups["train"] + groups["val"] + groups["test"]
@@ -217,20 +348,35 @@ def prepare(args: argparse.Namespace) -> None:
         }
         solver.datasets = datasets
     else:
-        solver = build_solver(args.s, args.m, datasets=datasets, selection_seed=selection_seed)
-    if isinstance(solver, GPT3ToPlan) and any(len(ds) < 3 for ds in datasets.values()):
-        raise ValueError("Two demonstrations with query exclusion require at least three documents per dataset")
+        solver = build_solver(
+            args.s,
+            args.m,
+            datasets=datasets,
+            selection_seed=selection_seed,
+            demo_datasets=demo_datasets or None,
+        )
+    if isinstance(solver, GPT3ToPlan):
+        for ds_name, ds in datasets.items():
+            if ds_name in demo_datasets:
+                if len(demo_datasets[ds_name]) < 2:
+                    raise ValueError(
+                        f"Two demonstrations require at least two documents in demo dataset for {ds_name}"
+                    )
+            elif len(ds) < 3:
+                raise ValueError(
+                    "Two demonstrations with query exclusion require at least three documents per dataset"
+                )
 
     requests = []
     records = []
     for ds_name in target_datasets:
-        source_file = dataset_path(DATASETS[ds_name])
+        source_file = source_files[ds_name]
         dataset = datasets[ds_name]
         coref_texts = coref_by_domain[ds_name] or None
         for doc_id, sample in enumerate(dataset):
             paragraph = sample_to_input_text(sample, ds_name=ds_name, doc_id=doc_id, coref_texts=coref_texts)
             prompt = build_prompt(solver, paragraph, ds_name, doc_id=doc_id)
-            custom_id = f"{args.s}|{safe_name(args.m)}|{ds_name}|{doc_id}"
+            custom_id = f"{args.s}|{safe_name(args.m)}|{safe_name(ds_name)}|{doc_id}"
             requests.append(
                 {
                     "custom_id": custom_id,
@@ -258,6 +404,7 @@ def prepare(args: argparse.Namespace) -> None:
         "model": args.m,
         "model_name": api_model or MODELS[args.m]["model_name"],
         "datasets": target_datasets,
+        "source_files": source_files,
         "limit": args.l,
         "temperature": args.t,
         "request_parameters": {k: v for k, v in requests[0]["body"].items() if k != "messages"} if requests else {},
@@ -265,8 +412,8 @@ def prepare(args: argparse.Namespace) -> None:
         "example_selection": solver.example_selection if isinstance(solver, GPT3ToPlan) else None,
         "example_permutations": solver.ranked_example_indices if isinstance(solver, GPT3ToPlan) else None,
         "dataset_sha256": {
-            name: hashlib.sha256(Path(dataset_path(DATASETS[name])).read_bytes()).hexdigest()
-            for name in target_datasets if Path(dataset_path(DATASETS[name])).is_file()
+            name: hashlib.sha256(Path(source_files[name]).read_bytes()).hexdigest()
+            for name in target_datasets if Path(source_files[name]).is_file()
         },
         "coref": args.coref,
         "coref_dir": args.coref_dir,
@@ -277,6 +424,12 @@ def prepare(args: argparse.Namespace) -> None:
         "request_count": len(requests),
         "created_at": datetime.now().isoformat(timespec="seconds"),
     }
+    if demo_datasets:
+        manifest["demo_source_files"] = {ds_name: demo_paths[ds_name] for ds_name in demo_datasets}
+        manifest["demo_dataset_sha256"] = {
+            ds_name: hashlib.sha256(Path(demo_paths[ds_name]).read_bytes()).hexdigest()
+            for ds_name in demo_datasets if Path(demo_paths[ds_name]).is_file()
+        }
     if split_path:
         manifest["example_train_split_sha256"] = hashlib.sha256(Path(split_path).read_bytes()).hexdigest()
         manifest["example_train_split"] = str(Path(split_path).resolve())
@@ -398,7 +551,7 @@ def collect(args: argparse.Namespace) -> None:
     failures = []
 
     for ds_name in manifest["datasets"]:
-        grouped_samples[ds_name] = read_from_labeled_dataset(DATASETS[ds_name], limit=manifest["limit"])
+        grouped_samples[ds_name] = _load_dataset_for_collect(manifest, ds_name)
 
     for custom_id, record in record_map.items():
         row = output_rows.get(custom_id)
@@ -426,8 +579,17 @@ def collect(args: argparse.Namespace) -> None:
             build_result_record(ds_name, doc_id, record["source_file"], sample, prediction)
         )
 
+    source_files_map = dict(manifest.get("source_files") or {})
+    for record in manifest.get("records") or []:
+        ds_name = record.get("dataset")
+        if ds_name and ds_name not in source_files_map and record.get("source_file"):
+            source_files_map[ds_name] = record["source_file"]
+    demo_source_files_map = manifest.get("demo_source_files") or {}
+
     output_solver = result_solver_name(manifest, getattr(args, "result_solver", None))
-    result_root = run_directory(ROOT / RESULTS_DIR, output_solver) / safe_name(manifest["model"])
+    results_dir_override = getattr(args, "results_dir", None)
+    base_results_dir = Path(results_dir_override) if results_dir_override else (ROOT / RESULTS_DIR)
+    result_root = run_directory(base_results_dir, output_solver) / safe_name(manifest["model"])
     result_root.mkdir(parents=True, exist_ok=True)
     for ds_name, results in grouped_results.items():
         results.sort(key=lambda item: item["doc_id"])
@@ -437,20 +599,24 @@ def collect(args: argparse.Namespace) -> None:
         write_json(result_path, results)
         with pkl_path.open("wb") as f:
             pickle.dump(grouped_samples[ds_name], f)
-        write_json(
-            summary_path,
-            {
-                "dataset": ds_name,
-                "solver": output_solver,
-                "source_solver": manifest["solver"],
-                "coref": manifest.get("coref", "none"),
-                "model": safe_name(manifest["model"]),
-                "num_docs": len(results),
-                "doc_ids": [item["doc_id"] for item in results],
-                "source_file": results[0].get("source_file") if results else None,
-                "batch_id": manifest.get("batch_id"),
-            },
-        )
+        summary_payload = {
+            "dataset": ds_name,
+            "solver": output_solver,
+            "source_solver": manifest["solver"],
+            "coref": manifest.get("coref", "none"),
+            "model": safe_name(manifest["model"]),
+            "num_docs": len(results),
+            "doc_ids": [item["doc_id"] for item in results],
+            "source_file": source_files_map.get(ds_name) or (results[0].get("source_file") if results else None),
+            "batch_id": manifest.get("batch_id"),
+        }
+        if ds_name in demo_source_files_map:
+            summary_payload["demo_source_file"] = demo_source_files_map[ds_name]
+        if manifest.get("example_selection") is not None:
+            summary_payload["example_selection"] = manifest["example_selection"]
+        if manifest.get("selection_seed") is not None:
+            summary_payload["selection_seed"] = manifest["selection_seed"]
+        write_json(summary_path, summary_payload)
         print(f"Wrote {len(results)} results to {result_path}")
 
     manifest["collected_at"] = datetime.now().isoformat(timespec="seconds")
@@ -474,7 +640,26 @@ def build_parser() -> argparse.ArgumentParser:
     prepare_parser = subparsers.add_parser("prepare", help="Create batch input JSONL")
     prepare_parser.add_argument("-s", required=True, choices=sorted(SUPPORTED_SOLVERS))
     prepare_parser.add_argument("-m", required=True, help="OpenAI model key from src.llm.config.MODELS")
-    prepare_parser.add_argument("-d", choices=sorted(DATASETS), help="Dataset; omit to prepare all datasets")
+    prepare_parser.add_argument(
+        "-d",
+        help=(
+            "Dataset: cooking, wikihow, win2k, ricoreca[_test|_dev|_train|_all], "
+            "risec[_test|_dev|_train|_dev_train|_all], comma-separated list, "
+            "custom name with --input-file, or a .jsonl path; omit for all EASDRL datasets"
+        ),
+    )
+    prepare_parser.add_argument(
+        "--input-file",
+        type=str,
+        default=None,
+        help="Path to a converted procedural JSONL file (e.g., data/procedural/ricoreca/converted/test.jsonl)",
+    )
+    prepare_parser.add_argument(
+        "--demo-file",
+        type=str,
+        default=None,
+        help="Optional procedural JSONL file for few-shot demonstrations (defaults to sibling train.jsonl for test/dev)",
+    )
     prepare_parser.add_argument("-l", type=int, help="Limit documents per dataset")
     prepare_parser.add_argument("-t", type=float, default=0, help="Temperature for models that support it")
     prepare_parser.add_argument("--coref", choices=["none", "llm", "nlp"], default="none", help="Use precomputed coreference-resolved input text")
@@ -502,6 +687,10 @@ def build_parser() -> argparse.ArgumentParser:
     collect_parser.add_argument(
         "--result-solver",
         help="Write to a separate solver result directory/name, e.g. gpt3_to_plan_reparsed",
+    )
+    collect_parser.add_argument(
+        "--results-dir",
+        help="Override base results directory (defaults to EXPERIMENT_RESULTS_DIR or ./results)",
     )
     collect_parser.set_defaults(func=collect)
 
