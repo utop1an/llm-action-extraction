@@ -1,4 +1,4 @@
-"""Repair surrounding prose and source-confirmed Windows backslashes in archived null NL2P predictions."""
+"""Repair original repeat-5 NL2P nulls from their archived LLM responses."""
 
 import argparse
 import csv
@@ -22,6 +22,8 @@ from src.utils import flatten_action_predictions, load_pkl
 
 def reparse(root, output):
     """Find the nulls, build a separate results tree, then publish the completed tree."""
+    if (root / "reparsed.csv").exists():
+        raise ValueError(f"Use the original repeat-5 results as input: {root} is a repair output")
     if output.exists() or output.is_symlink():
         raise FileExistsError(f"Choose a new output directory: {output}")
 
@@ -117,6 +119,46 @@ def archived_prediction(content):
 
 # Match a Windows path ending at the closing quote of the argument string.
 WINDOWS_PATH = re.compile(r'(?:\bHKEY_[A-Z_]+|%\w+%|\b[A-Z]:)[ \t]*\\[^"\r\n]*(?=")', re.I)
+JSON_STRING = r'"(?:[^"\\]|\\.)*"'
+STRING_LIST = rf'\[\s*(?:{JSON_STRING}(?:\s*,\s*{JSON_STRING})*)?\s*\]'
+SINGLE_ARGUMENT = rf'\[\s*{JSON_STRING}\s*\]'
+
+
+def repair_action_syntax(payload, error):
+    """Edit only at the decoder's failure, after checking both sides of the token."""
+    before = payload[:error.pos]
+    after = payload[error.pos:]
+
+    # {"verb": "Mixing"]} -- the action contains only a verb.
+    if re.match(r'\]\s*\}', after) and re.search(rf'\{{\s*"verb"\s*:\s*{JSON_STRING}\s*\Z', before):
+        return before + ', "arguments": []' + after[1:], "repaired_stray_bracket"
+
+    # {"click to clear", "arguments": [...]} -- the verb value already exists.
+    if re.match(rf',\s*"arguments"\s*:\s*{STRING_LIST}\s*\}}', after):
+        verb = re.search(rf'\{{\s*({JSON_STRING})\s*\Z', before)
+        if verb:
+            start = verb.start(1)
+            return payload[:start] + '"verb": ' + payload[start:], "restored_verb_key"
+
+    # Within an arguments list, "mortar tub" or "wheelbarrow" is one phrase.
+    right = re.match(rf'or\s+({JSON_STRING})(?=\s*[,\]])', after)
+    if right and re.search(rf'"arguments"\s*:\s*\[\s*(?:{JSON_STRING}\s*,\s*)*{JSON_STRING}\s+\Z', before):
+        # Keep the original escaping inside each string and remove only the inner quotes.
+        joined = before.rstrip()[:-1] + " or " + after[right.start(1) + 1:]
+        return joined, "joined_literal_or"
+
+    # "arguments": ["dish soap"], ["baking soda"] at the end of one action.
+    if after.startswith("[") and error.msg == "Expecting property name enclosed in double quotes":
+        first = re.search(rf'"arguments"\s*:\s*({SINGLE_ARGUMENT})\s*,\s*\Z', before)
+        rest = re.match(rf'{SINGLE_ARGUMENT}(?:\s*,\s*{SINGLE_ARGUMENT})*(?=\s*\}})', after)
+        if first and rest:
+            start = first.start(1)
+            end = error.pos + rest.end()
+            strings = re.findall(JSON_STRING, payload[start:end])
+            merged = "[" + ", ".join(strings) + "]"
+            return payload[:start] + merged + payload[end:], "merged_argument_lists"
+
+    return None, None
 
 
 def repair_prediction(content, original_text):
@@ -129,13 +171,20 @@ def repair_prediction(content, original_text):
 
     decoder = json.JSONDecoder()
     paths_fixed = []
+    repairs = []
     while True:
         try:
             actions, end = decoder.raw_decode(payload, opening.start())
             break
         except json.JSONDecodeError as error:
             if error.msg != r"Invalid \escape":
-                return unchanged
+                repaired, rule = repair_action_syntax(payload, error)
+                if repaired is None:
+                    return unchanged
+                payload = repaired
+                if rule not in repairs:
+                    repairs.append(rule)
+                continue
             for path in WINDOWS_PATH.finditer(payload):
                 if path.start() <= error.pos < path.end() and path[0] in original_text:
                     escaped = json.dumps(path[0], ensure_ascii=False)[1:-1]
@@ -149,7 +198,7 @@ def repair_prediction(content, original_text):
     if trailing.startswith(("]", "}", ",", "[", "{")):
         return unchanged  # Extra JSON delimiters or adjacent values are not prose.
     trimmed_text = bool(opening.start() or trailing)
-    if not trimmed_text and not paths_fixed:
+    if not trimmed_text and not paths_fixed and not repairs:
         return unchanged
 
     actions = flatten_action_predictions(actions)
@@ -165,10 +214,12 @@ def repair_prediction(content, original_text):
         return unchanged
 
     if trimmed_text and paths_fixed:
-        return actions, "repaired_backslashes_and_trimmed_text"
-    if trimmed_text:
-        return actions, "trimmed_surrounding_text"
-    return actions, "repaired_backslashes"
+        repairs.append("repaired_backslashes_and_trimmed_text")
+    elif trimmed_text:
+        repairs.append("trimmed_surrounding_text")
+    elif paths_fixed:
+        repairs.append("repaired_backslashes")
+    return actions, "+".join(repairs)
 
 
 @lru_cache(maxsize=5)
@@ -246,7 +297,7 @@ def batch_sources(batch_root, batch_id, solver, model, dataset, items, positions
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--results-root", type=Path, default=ROOT / "results")
-    cli.add_argument("--output-root", type=Path, default=ROOT / "results" / "repaired_nl2p_backslashes_and_text",
+    cli.add_argument("--output-root", type=Path, default=ROOT / "results" / "repaired_nl2p_merged_arguments",
                      help="New directory for the evaluation pickles and per-document audit")
     args = cli.parse_args()
     reparse(args.results_root.resolve(), args.output_root.absolute())
